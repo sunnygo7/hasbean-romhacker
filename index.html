@@ -4,11 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hasbean Editor</title>
+  <!-- Embedded local 8-bit Has Bean favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='none'/%3E%3Crect x='3' y='1' width='2' height='3' fill='%23111827'/%3E%3Crect x='11' y='1' width='2' height='3' fill='%23111827'/%3E%3Crect x='3' y='2' width='1' height='2' fill='%23f97316'/%3E%3Crect x='12' y='2' width='1' height='2' fill='%23f97316'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23111827'/%3E%3Crect x='2' y='5' width='12' height='7' fill='%23111827'/%3E%3Crect x='3' y='4' width='10' height='8' fill='%23f97316'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23ef4444'/%3E%3Crect x='5' y='6' width='1' height='2' fill='%23111827'/%3E%3Crect x='10' y='6' width='1' height='2' fill='%23111827'/%3E%3Crect x='4' y='9' width='8' height='2' fill='%23ef4444'/%3E%3Crect x='5' y='9' width='6' height='1' fill='%23fef2f2'/%3E%3Crect x='3' y='12' width='4' height='2' fill='%23111827'/%3E%3Crect x='9' y='12' width='4' height='2' fill='%23111827'/%3E%3Crect x='4' y='12' width='2' height='1' fill='%23f97316'/%3E%3Crect x='10' y='12' width='2' height='1' fill='%23f97316'/%3E%3C/svg%3E"
+  />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
+    /* Theme tokens for Kanto, Hoenn, Johto, Sinnoh, and Midnight shells */
     :root {
       --shell-top: #dc2626;
       --shell-mid: #b91c1c;
@@ -84,7 +91,6 @@
       color: var(--screen-text);
       min-height: 100vh;
       margin: 0;
-      overflow-x: hidden;
     }
 
     .mono {
@@ -93,7 +99,7 @@
 
     .pokedex-shell {
       background: linear-gradient(160deg, var(--shell-top) 0%, var(--shell-mid) 52%, var(--shell-bot) 100%);
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      border: 2px solid color-mix(in srgb, var(--shell-border) 35%, transparent);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: background 0.25s ease, border-color 0.25s ease;
     }
@@ -105,20 +111,17 @@
 
     .crt-screen {
       background: var(--screen-bg);
-      color: var(--screen-text);
       border: 2px solid var(--screen-border);
       box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.72);
     }
 
     .crt-panel {
       background: var(--screen-panel);
-      color: var(--screen-text);
       border: 1px solid var(--screen-border);
     }
 
     .dex-scroll {
       height: 430px;
-      max-height: 55vh;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: var(--screen-border) transparent;
@@ -160,15 +163,39 @@
       background: rgba(2, 6, 23, 0.76);
       backdrop-filter: blur(6px);
     }
+
+    .drop-active {
+      outline: 3px dashed #38bdf8;
+      outline-offset: 4px;
+    }
   </style>
 </head>
 <body data-theme="kanto" class="flex items-center justify-center p-3 sm:p-6">
-  <!-- Main Pokédex Device Container -->
+  <!-- Main Hasbean Editor Shell -->
   <main id="dropZone" class="pokedex-shell w-full max-w-3xl rounded-3xl p-4 sm:p-6 transition-all">
-    <!-- Top Hardware Lens, Indicators & ROM Controls -->
+    <!-- Top Hardware Lens, 8-Bit Has Bean Icon, Indicators & ROM Controls -->
     <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15">
       <div class="flex items-center gap-3">
-        <div class="sensor-lens w-11 h-11 rounded-full shrink-0"></div>
+        <div class="sensor-lens w-11 h-11 rounded-full shrink-0 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-7 h-7 drop-shadow">
+            <rect x="3" y="1" width="2" height="3" fill="#111827" />
+            <rect x="11" y="1" width="2" height="3" fill="#111827" />
+            <rect x="3" y="2" width="1" height="2" fill="#f97316" />
+            <rect x="12" y="2" width="1" height="2" fill="#f97316" />
+            <rect x="4" y="3" width="8" height="2" fill="#111827" />
+            <rect x="2" y="5" width="12" height="7" fill="#111827" />
+            <rect x="3" y="4" width="10" height="8" fill="#f97316" />
+            <rect x="7" y="4" width="2" height="2" fill="#ef4444" />
+            <rect x="5" y="6" width="1" height="2" fill="#111827" />
+            <rect x="10" y="6" width="1" height="2" fill="#111827" />
+            <rect x="4" y="9" width="8" height="2" fill="#ef4444" />
+            <rect x="5" y="9" width="6" height="1" fill="#fef2f2" />
+            <rect x="3" y="12" width="4" height="2" fill="#111827" />
+            <rect x="9" y="12" width="4" height="2" fill="#111827" />
+            <rect x="4" y="12" width="2" height="1" fill="#f97316" />
+            <rect x="10" y="12" width="2" height="1" fill="#f97316" />
+          </svg>
+        </div>
         <div>
           <div class="flex items-center gap-1.5 mb-1">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-300 shadow-inner"></span>
@@ -182,16 +209,24 @@
 
       <!-- Actions & Theme Switcher -->
       <div class="flex flex-wrap items-center gap-2">
-        <select id="themeSelect" aria-label="Pokédex Theme" class="rounded-xl bg-black/35 hover:bg-black/50 text-white text-xs font-semibold px-2.5 py-2 border border-white/20 outline-none cursor-pointer">
-          <option value="kanto" class="bg-slate-900 text-white">Kanto Red</option>
-          <option value="hoenn" class="bg-slate-900 text-white">Hoenn Emerald</option>
-          <option value="johto" class="bg-slate-900 text-white">Johto Gold</option>
-          <option value="sinnoh" class="bg-slate-900 text-white">Sinnoh Sapphire</option>
-          <option value="midnight" class="bg-slate-900 text-white">Midnight Dark</option>
+        <select id="themeSelect" aria-label="Editor Theme" class="rounded-xl bg-black/30 hover:bg-black/40 text-white text-xs font-semibold px-2.5 py-2 border border-white/20 outline-none cursor-pointer">
+          <option value="kanto" class="text-slate-900">Kanto Red</option>
+          <option value="hoenn" class="text-slate-900">Hoenn Emerald</option>
+          <option value="johto" class="text-slate-900">Johto Gold</option>
+          <option value="sinnoh" class="text-slate-900">Sinnoh Sapphire</option>
+          <option value="midnight" class="text-slate-900">Midnight Dark</option>
         </select>
+
+        <button id="openPointersBtn" type="button" class="rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          ⚙ Pointers
+        </button>
 
         <button id="openMoveInfoBtn" type="button" class="rounded-xl bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
           ⚔ Move Info
+        </button>
+
+        <button id="openRomTweaksBtn" type="button" class="rounded-xl bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          🧪 FRLG Tweaks
         </button>
 
         <button id="openHubBtn" type="button" class="rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
@@ -200,14 +235,14 @@
 
         <label class="cursor-pointer rounded-xl bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] text-xs font-bold px-3.5 py-2 shadow transition">
           <span>Open .GBA</span>
-          <input id="romFileInput" type="file" accept=".gba,.bin,.rom,application/octet-stream" class="hidden" />
+          <input id="romFileInput" type="file" accept=".gba,.bin,.rom,.toml,application/octet-stream,text/plain" class="hidden" />
         </label>
 
-        <button id="demoBtn" type="button" class="rounded-xl bg-black/35 hover:bg-black/50 text-white text-xs font-semibold px-3 py-2 border border-white/20 transition cursor-pointer">
+        <button id="demoBtn" type="button" class="rounded-xl bg-black/30 hover:bg-black/45 text-white text-xs font-semibold px-3 py-2 border border-white/20 transition cursor-pointer">
           Demo
         </button>
 
-        <button id="editModeBtn" type="button" class="rounded-xl bg-black/35 hover:bg-black/50 text-white text-xs font-bold px-3 py-2 border border-white/20 transition cursor-pointer">
+        <button id="editModeBtn" type="button" class="rounded-xl bg-black/30 hover:bg-black/45 text-white text-xs font-bold px-3 py-2 border border-white/20 transition cursor-pointer">
           ✎ Edit: OFF
         </button>
 
@@ -218,7 +253,7 @@
     </header>
 
     <!-- Inner CRT Monitor -->
-    <section class="crt-screen rounded-2xl p-3 sm:p-4 mt-4 relative">
+    <section class="crt-screen rounded-2xl p-3 sm:p-4 mt-4">
       <!-- Top Controls: Search, Count Slider, Filters & Sort -->
       <div class="space-y-2.5 pb-3 border-b border-white/10">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -229,7 +264,7 @@
               placeholder="Search name or #..."
               class="w-full rounded-xl bg-black/35 border border-white/15 focus:border-sky-400 text-sm px-3.5 py-2 text-white placeholder-slate-400 outline-none transition"
             />
-            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded">
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded cursor-pointer">
               ✕
             </button>
           </div>
@@ -247,7 +282,7 @@
             </button>
 
             <!-- Collapsible Filter Dropdown Menu -->
-            <div id="filtersDropdownMenu" class="hidden fixed sm:absolute inset-x-3 sm:inset-x-auto sm:right-0 mt-2 sm:w-96 z-40 crt-screen rounded-2xl p-3.5 shadow-2xl border border-white/20 space-y-2.5">
+            <div id="filtersDropdownMenu" class="hidden absolute right-0 mt-2 w-72 sm:w-96 z-30 crt-screen rounded-2xl p-3.5 shadow-2xl border border-white/20 space-y-2.5">
               <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Filter Options</span>
                 <button id="resetFiltersBtn" type="button" class="rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold px-2.5 py-1 transition cursor-pointer">
@@ -319,3263 +354,408 @@
       <div id="pokemonList" class="dex-scroll mt-3 pr-1 space-y-1.5" role="listbox" aria-label="Pokémon Species List"></div>
     </section>
 
-    <footer class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/80 pt-3 px-1">
-      <span id="statusText" class="truncate">Ready • Drop a Gen 3 .gba file anywhere on the Pokédex</span>
-      <span class="hidden sm:inline opacity-75 shrink-0">Click any species for full details</span>
+    <footer class="flex items-center justify-between text-[11px] text-white/80 pt-3 px-1">
+      <span id="statusText">Ready • Drop a Gen 3 .gba or .toml file anywhere on Hasbean Editor</span>
+      <span class="hidden sm:inline opacity-75">Click any species for full details</span>
     </footer>
   </main>
 
-  <!-- In-Page Pokémon Details Popup Modal -->
-  <div id="speciesModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="crt-screen w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20 relative">
-      <!-- Top Page Switcher -->
-      <div class="grid grid-cols-4 gap-1 bg-black/40 p-1 rounded-2xl border border-white/10 mb-3.5">
-        <button id="tabStatsBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
-          1 • Stats
-        </button>
-        <button id="tabDetailsBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
-          2 • Details
-        </button>
-        <button id="tabDexBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
-          3 • Pokédex
-        </button>
-        <button id="tabMovesBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
-          4 • Moves
-        </button>
-      </div>
-
-      <!-- Modal Header & Share/Export Actions -->
-      <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="modalIndex" class="mono text-xs font-bold px-2 py-0.5 rounded-lg bg-white/10">#001</span>
-            <div id="modalTypes" class="flex items-center gap-1.5"></div>
-            <div id="modalTypeEditors" class="hidden items-center gap-1.5">
-              <select id="editType1" aria-label="Primary Type" class="rounded-lg bg-black/50 border border-white/20 text-[11px] font-bold px-2 py-0.5 text-white outline-none"></select>
-              <select id="editType2" aria-label="Secondary Type" class="rounded-lg bg-black/50 border border-white/20 text-[11px] font-bold px-2 py-0.5 text-white outline-none"></select>
-            </div>
-          </div>
-          <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5">BULBASAUR</h2>
-          <input
-            id="editNameInput"
-            type="text"
-            maxlength="10"
-            placeholder="Species Name (10 max)"
-            class="hidden mt-1.5 w-full max-w-[230px] rounded-xl bg-black/45 border border-amber-400/60 text-base font-extrabold uppercase px-2.5 py-1 text-white outline-none"
-          />
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="downloadMonBtn" type="button" title="Download Pokémon JSON" class="rounded-xl bg-white/10 hover:bg-white/20 text-white px-2.5 h-9 flex items-center justify-center text-[11px] font-bold transition cursor-pointer">
-            ⬇ JSON
-          </button>
-          <button id="publishMonBtn" type="button" title="Publish to Community Hub" class="rounded-xl bg-sky-400/20 hover:bg-sky-400/35 text-sky-200 border border-sky-400/30 px-2.5 h-9 flex items-center justify-center text-[11px] font-bold transition cursor-pointer">
-            ⬆ Share
-          </button>
-          <button id="closeModalBtn" type="button" aria-label="Close popup" class="rounded-xl bg-white/10 hover:bg-white/20 text-white w-9 h-9 flex items-center justify-center text-sm font-bold transition cursor-pointer">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Page 1: Base Stats & Abilities -->
-      <div id="pageStats" class="mt-3.5 space-y-3">
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="crt-panel rounded-xl px-2.5 py-2">
-            <div class="text-[10px] uppercase opacity-65">Ability 1</div>
-            <div id="modalAbility1" class="font-bold truncate mt-0.5">—</div>
-            <select id="editAbility1" class="hidden mt-0.5 w-full rounded bg-black/60 border border-white/20 text-[11px] font-bold px-1 py-0.5 text-white outline-none"></select>
-          </div>
-          <div class="crt-panel rounded-xl px-2.5 py-2">
-            <div class="text-[10px] uppercase opacity-65">Ability 2</div>
-            <div id="modalAbility2" class="font-bold truncate mt-0.5">—</div>
-            <select id="editAbility2" class="hidden mt-0.5 w-full rounded bg-black/60 border border-white/20 text-[11px] font-bold px-1 py-0.5 text-white outline-none"></select>
-          </div>
-        </div>
-
-        <div id="statBarsContainer" class="crt-panel rounded-2xl p-3.5 space-y-2.5"></div>
-      </div>
-
-      <!-- Page 2: Details & Evolutions -->
-      <div id="pageDetails" class="hidden mt-3.5 space-y-3">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-          <div class="crt-panel rounded-xl p-2.5">
-            <div class="text-[10px] uppercase opacity-65">Catch Rate</div>
-            <div id="detailCatchRate" class="mono text-sm font-bold mt-0.5">—</div>
-            <input id="editCatchRate" type="number" min="0" max="255" class="hidden mt-0.5 w-full mono text-xs font-bold rounded bg-black/50 border border-white/20 px-1.5 py-0.5 text-white" />
-          </div>
-          <div class="crt-panel rounded-xl p-2.5">
-            <div class="text-[10px] uppercase opacity-65">Base EXP</div>
-            <div id="detailBaseExp" class="mono text-sm font-bold mt-0.5">—</div>
-            <input id="editBaseExp" type="number" min="0" max="255" class="hidden mt-0.5 w-full mono text-xs font-bold rounded bg-black/50 border border-white/20 px-1.5 py-0.5 text-white" />
-          </div>
-          <div class="crt-panel rounded-xl p-2.5">
-            <div class="text-[10px] uppercase opacity-65">Friendship</div>
-            <div id="detailFriendship" class="mono text-sm font-bold mt-0.5">—</div>
-            <input id="editFriendship" type="number" min="0" max="255" class="hidden mt-0.5 w-full mono text-xs font-bold rounded bg-black/50 border border-white/20 px-1.5 py-0.5 text-white" />
-          </div>
-          <div class="crt-panel rounded-xl p-2.5">
-            <div class="text-[10px] uppercase opacity-65">Hatch Cycles</div>
-            <div id="detailHatch" class="mono text-sm font-bold mt-0.5">—</div>
-            <input id="editHatch" type="number" min="0" max="255" class="hidden mt-0.5 w-full mono text-xs font-bold rounded bg-black/50 border border-white/20 px-1.5 py-0.5 text-white" />
-          </div>
-        </div>
-
-        <div class="crt-panel rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-          <span class="opacity-70 font-medium">Egg Groups</span>
-          <span id="detailEggGroups" class="font-bold">—</span>
-          <div id="editEggGroupsBox" class="hidden items-center gap-1.5">
-            <select id="editEggGroup1" class="rounded bg-black/50 border border-white/20 text-[11px] font-bold px-1.5 py-0.5 text-white"></select>
-            <select id="editEggGroup2" class="rounded bg-black/50 border border-white/20 text-[11px] font-bold px-1.5 py-0.5 text-white"></select>
-          </div>
-        </div>
-
-        <div class="crt-panel rounded-2xl p-3">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Evolutions</span>
-            <div class="flex items-center gap-2">
-              <span id="evoCountBadge" class="mono text-[11px] opacity-65">0 paths</span>
-              <button id="addEvoBtn" type="button" class="hidden rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 cursor-pointer">
-                + Add Path
-              </button>
-            </div>
-          </div>
-          <div id="evolutionsContainer" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-
-      <!-- Page 3: Pokédex Entry & 4-Panel Sprites -->
-      <div id="pageDex" class="hidden mt-3.5 space-y-3">
-        <div class="crt-panel rounded-2xl p-3">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Sprites (Front / Back / Shiny)</span>
-            <label id="importSpriteLabel" class="hidden cursor-pointer rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 shadow transition">
-              <span>⬆ Import Sheet / PNG</span>
-              <input id="spriteFileInput" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-            <div class="rounded-xl bg-black/35 border border-white/10 p-2 flex flex-col items-center">
-              <div class="sprite-stage w-20 h-20 rounded-xl border border-white/10 flex items-center justify-center">
-                <canvas id="frontNormCanvas" width="64" height="64" class="pixelated w-16 h-16"></canvas>
-              </div>
-              <span class="text-[10px] font-bold opacity-75 mt-1">Front Normal</span>
-            </div>
-            <div class="rounded-xl bg-black/35 border border-white/10 p-2 flex flex-col items-center">
-              <div class="sprite-stage w-20 h-20 rounded-xl border border-white/10 flex items-center justify-center">
-                <canvas id="frontShinyCanvas" width="64" height="64" class="pixelated w-16 h-16"></canvas>
-              </div>
-              <span class="text-[10px] font-bold text-amber-300 mt-1">★ Front Shiny</span>
-            </div>
-            <div class="rounded-xl bg-black/35 border border-white/10 p-2 flex flex-col items-center">
-              <div class="sprite-stage w-20 h-20 rounded-xl border border-white/10 flex items-center justify-center">
-                <canvas id="backNormCanvas" width="64" height="64" class="pixelated w-16 h-16"></canvas>
-              </div>
-              <span class="text-[10px] font-bold opacity-75 mt-1">Back Normal</span>
-            </div>
-            <div class="rounded-xl bg-black/35 border border-white/10 p-2 flex flex-col items-center">
-              <div class="sprite-stage w-20 h-20 rounded-xl border border-white/10 flex items-center justify-center">
-                <canvas id="backShinyCanvas" width="64" height="64" class="pixelated w-16 h-16"></canvas>
-              </div>
-              <span class="text-[10px] font-bold text-amber-300 mt-1">★ Back Shiny</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="crt-panel rounded-2xl p-3.5 space-y-2.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="dexCategoryText" class="font-extrabold text-sky-300 uppercase tracking-wide">—</span>
-            <span id="dexNumberBadge" class="mono text-[11px] px-2 py-0.5 rounded bg-white/10">Dex #—</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-xl bg-black/30 px-2.5 py-1.5 border border-white/10">
-              <span class="opacity-65">Height:</span>
-              <span id="dexHeightText" class="mono font-bold ml-1">—</span>
-            </div>
-            <div class="rounded-xl bg-black/30 px-2.5 py-1.5 border border-white/10">
-              <span class="opacity-65">Weight:</span>
-              <span id="dexWeightText" class="mono font-bold ml-1">—</span>
-            </div>
-          </div>
-          <div class="rounded-xl bg-black/35 p-3 border border-white/10 leading-relaxed" id="dexFlavorText">
-            No Pokédex entry data available.
-          </div>
-        </div>
-      </div>
-
-      <!-- Page 4: Level-Up Moves -->
-      <div id="pageMoves" class="hidden mt-3.5 space-y-2.5">
-        <div class="crt-panel rounded-2xl p-3">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider opacity-80">Level-Up Learnset</span>
-              <p id="learnsetNoteBadge" class="text-[10px] text-amber-300 mt-0.5"></p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="movesCountBadge" class="mono text-[11px] opacity-65">0 moves</span>
-              <button id="addMoveBtn" type="button" class="hidden rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 cursor-pointer">
-                + Add Move
-              </button>
-            </div>
-          </div>
-          <div id="movesContainer" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs"></div>
-        </div>
-      </div>
-
-      <!-- Save Changes Bar (Visible in Edit Mode) -->
-      <div id="editSaveBar" class="hidden mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-        <span id="editSaveHint" class="text-[11px] text-amber-300/90 font-medium">Edits write directly to ROM buffer</span>
-        <button id="applySpeciesEditsBtn" type="button" class="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2 shadow transition cursor-pointer">
-          ✓ Apply Changes
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Move Info Inspector & Editor Modal (Pointer at 0x0001CC) -->
-  <div id="moveInfoModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="moveInfoTitle">
-    <div class="crt-screen w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20 space-y-3.5">
-      <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
-        <div>
-          <h2 id="moveInfoTitle" class="text-lg font-extrabold tracking-tight">⚔ Move Info</h2>
-          <p id="movePointerStatus" class="mono text-[11px] text-sky-300 mt-0.5">Pointer 0x0001CC → Table: —</p>
-        </div>
-        <button id="closeMoveInfoBtn" type="button" aria-label="Close Move Info" class="rounded-xl bg-white/10 hover:bg-white/20 text-white w-9 h-9 flex items-center justify-center text-sm font-bold transition cursor-pointer">
+  <!-- Compact ROM Presets, Config Presets & Pointer Overrides Modal -->
+  <div id="pointersModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="pointersTitle">
+    <div class="crt-screen w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20 space-y-3">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+        <h2 id="pointersTitle" class="text-base font-extrabold tracking-tight">⚙ Presets &amp; Pointers</h2>
+        <button id="closePointersBtn" type="button" aria-label="Close Pointers" class="rounded-xl bg-white/10 hover:bg-white/20 text-white w-8 h-8 flex items-center justify-center text-sm font-bold cursor-pointer">
           ✕
         </button>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 text-xs">
-        <div class="crt-panel rounded-xl p-2.5">
-          <div class="text-[10px] uppercase opacity-65">Move ID</div>
-          <input id="moveInfoIdInput" type="number" min="0" max="511" value="1" class="mt-1 w-full mono text-sm font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="space-y-1">
+          <label for="presetSelect" class="block text-[11px] font-bold uppercase tracking-wider opacity-75">ROM Version</label>
+          <select id="presetSelect" class="w-full rounded-xl bg-black/45 border border-white/15 text-xs font-bold px-3 py-2 text-white outline-none cursor-pointer">
+            <option value="auto" class="bg-slate-900">Auto-Detect (Header / FRLG+)</option>
+            <option value="frlg_plus" class="bg-slate-900">FRLG+ Expansion Patch</option>
+            <option value="bpre" class="bg-slate-900">FireRed (BPRE)</option>
+            <option value="bpee" class="bg-slate-900">Emerald (BPEE)</option>
+            <option value="axve" class="bg-s<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasbean Editor</title>
+  <!-- Embedded local 8-bit Has Bean favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='none'/%3E%3Crect x='3' y='1' width='2' height='3' fill='%23111827'/%3E%3Crect x='11' y='1' width='2' height='3' fill='%23111827'/%3E%3Crect x='3' y='2' width='1' height='2' fill='%23f97316'/%3E%3Crect x='12' y='2' width='1' height='2' fill='%23f97316'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23111827'/%3E%3Crect x='2' y='5' width='12' height='7' fill='%23111827'/%3E%3Crect x='3' y='4' width='10' height='8' fill='%23f97316'/%3E%3Crect x='7' y='4' width='2' height='2' fill='%23ef4444'/%3E%3Crect x='5' y='6' width='1' height='2' fill='%23111827'/%3E%3Crect x='10' y='6' width='1' height='2' fill='%23111827'/%3E%3Crect x='4' y='9' width='8' height='2' fill='%23ef4444'/%3E%3Crect x='5' y='9' width='6' height='1' fill='%23fef2f2'/%3E%3Crect x='3' y='12' width='4' height='2' fill='%23111827'/%3E%3Crect x='9' y='12' width='4' height='2' fill='%23111827'/%3E%3Crect x='4' y='12' width='2' height='1' fill='%23f97316'/%3E%3Crect x='10' y='12' width='2' height='1' fill='%23f97316'/%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Theme tokens for Kanto, Hoenn, Johto, Sinnoh, and Midnight shells */
+    :root {
+      --shell-top: #dc2626;
+      --shell-mid: #b91c1c;
+      --shell-bot: #7f1d1d;
+      --shell-border: #fca5a5;
+      --screen-bg: #0f172a;
+      --screen-panel: #1e293b;
+      --screen-text: #f8fafc;
+      --screen-muted: #94a3b8;
+      --screen-border: #334155;
+      --accent: #38bdf8;
+    }
+
+    body[data-theme="hoenn"] {
+      --shell-top: #059669;
+      --shell-mid: #047857;
+      --shell-bot: #064e3b;
+      --shell-border: #6ee7b7;
+      --screen-bg: #071915;
+      --screen-panel: #0f2923;
+      --screen-text: #ecfdf5;
+      --screen-muted: #6ee7b7;
+      --screen-border: #134e4a;
+      --accent: #34d399;
+    }
+
+    body[data-theme="johto"] {
+      --shell-top: #d97706;
+      --shell-mid: #b45309;
+      --shell-bot: #78350f;
+      --shell-border: #fcd34d;
+      --screen-bg: #18120b;
+      --screen-panel: #271d12;
+      --screen-text: #fffbeb;
+      --screen-muted: #fcd34d;
+      --screen-border: #452e14;
+      --accent: #fbbf24;
+    }
+
+    body[data-theme="sinnoh"] {
+      --shell-top: #2563eb;
+      --shell-mid: #1d4ed8;
+      --shell-bot: #1e3a8a;
+      --shell-border: #93c5fd;
+      --screen-bg: #0b1224;
+      --screen-panel: #16223d;
+      --screen-text: #eff6ff;
+      --screen-muted: #93c5fd;
+      --screen-border: #1e3a8a;
+      --accent: #60a5fa;
+    }
+
+    body[data-theme="midnight"] {
+      --shell-top: #27272a;
+      --shell-mid: #18181b;
+      --shell-bot: #09090b;
+      --shell-border: #52525b;
+      --screen-bg: #09090b;
+      --screen-panel: #141417;
+      --screen-text: #f4f4f5;
+      --screen-muted: #a1a1aa;
+      --screen-border: #27272a;
+      --accent: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      color: var(--screen-text);
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pokedex-shell {
+      background: linear-gradient(160deg, var(--shell-top) 0%, var(--shell-mid) 52%, var(--shell-bot) 100%);
+      border: 2px solid color-mix(in srgb, var(--shell-border) 35%, transparent);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sensor-lens {
+      background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 30%, #0284c7 68%, #0c4a6e 100%);
+      box-shadow: 0 0 0 3px #f8fafc, 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.75);
+    }
+
+    .crt-screen {
+      background: var(--screen-bg);
+      border: 2px solid var(--screen-border);
+      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .crt-panel {
+      background: var(--screen-panel);
+      border: 1px solid var(--screen-border);
+    }
+
+    .dex-scroll {
+      height: 430px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--screen-border) transparent;
+    }
+
+    .dex-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .dex-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .dex-scroll::-webkit-scrollbar-thumb {
+      background: var(--screen-border);
+      border-radius: 9999px;
+    }
+
+    .sprite-stage {
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    canvas.pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    #dexFlavorText {
+      white-space: pre-line;
+    }
+
+    .modal-backdrop {
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(6px);
+    }
+
+    .drop-active {
+      outline: 3px dashed #38bdf8;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body data-theme="kanto" class="flex items-center justify-center p-3 sm:p-6">
+  <!-- Main Hasbean Editor Shell -->
+  <main id="dropZone" class="pokedex-shell w-full max-w-3xl rounded-3xl p-4 sm:p-6 transition-all">
+    <!-- Top Hardware Lens, 8-Bit Has Bean Icon, Indicators & ROM Controls -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15">
+      <div class="flex items-center gap-3">
+        <div class="sensor-lens w-11 h-11 rounded-full shrink-0 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-7 h-7 drop-shadow">
+            <rect x="3" y="1" width="2" height="3" fill="#111827" />
+            <rect x="11" y="1" width="2" height="3" fill="#111827" />
+            <rect x="3" y="2" width="1" height="2" fill="#f97316" />
+            <rect x="12" y="2" width="1" height="2" fill="#f97316" />
+            <rect x="4" y="3" width="8" height="2" fill="#111827" />
+            <rect x="2" y="5" width="12" height="7" fill="#111827" />
+            <rect x="3" y="4" width="10" height="8" fill="#f97316" />
+            <rect x="7" y="4" width="2" height="2" fill="#ef4444" />
+            <rect x="5" y="6" width="1" height="2" fill="#111827" />
+            <rect x="10" y="6" width="1" height="2" fill="#111827" />
+            <rect x="4" y="9" width="8" height="2" fill="#ef4444" />
+            <rect x="5" y="9" width="6" height="1" fill="#fef2f2" />
+            <rect x="3" y="12" width="4" height="2" fill="#111827" />
+            <rect x="9" y="12" width="4" height="2" fill="#111827" />
+            <rect x="4" y="12" width="2" height="1" fill="#f97316" />
+            <rect x="10" y="12" width="2" height="1" fill="#f97316" />
+          </svg>
         </div>
-        <div class="col-span-2 crt-panel rounded-xl p-2.5">
-          <div class="text-[10px] uppercase opacity-65">Move Name</div>
-          <input id="moveInfoNameInput" type="text" maxlength="16" class="mt-1 w-full text-sm font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
+        <div>
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-300 shadow-inner"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-inner"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 shadow-inner"></span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">HASBEAN EDITOR</h1>
+          <p id="romBadge" class="text-[11px] text-white/80 font-medium mt-0.5">No ROM loaded</p>
         </div>
       </div>
 
-      <!-- Clean "What This Move Does" Summary -->
-      <div id="moveWhatItDoesBox" class="rounded-2xl bg-indigo-500/15 border border-indigo-400/35 p-3.5 text-xs leading-relaxed text-indigo-100">
-        Select a move to inspect what it does.
-      </div>
+      <!-- Actions & Theme Switcher -->
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="themeSelect" aria-label="Editor Theme" class="rounded-xl bg-black/30 hover:bg-black/40 text-white text-xs font-semibold px-2.5 py-2 border border-white/20 outline-none cursor-pointer">
+          <option value="kanto" class="text-slate-900">Kanto Red</option>
+          <option value="hoenn" class="text-slate-900">Hoenn Emerald</option>
+          <option value="johto" class="text-slate-900">Johto Gold</option>
+          <option value="sinnoh" class="text-slate-900">Sinnoh Sapphire</option>
+          <option value="midnight" class="text-slate-900">Midnight Dark</option>
+        </select>
 
-      <!-- 12-byte Move Data Fields (uint16 Effect at 0..1, Power at 2, Type at 3, Accuracy at 4, PP at 5, Effect Accuracy at 6, Target Info at 7, Priority at 8, Attack Parameters at 9, 2-byte Padding at 10..11) -->
-      <div class="crt-panel rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Effect (u16)</label>
-          <input id="miEffect" type="number" min="0" max="65535" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Power</label>
-          <input id="miPower" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Type</label>
-          <select id="miType" class="w-full font-bold rounded-lg bg-black/60 border border-white/20 px-2 py-1 text-white outline-none"></select>
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Accuracy</label>
-          <input id="miAccuracy" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">PP</label>
-          <input id="miPp" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Effect Acc</label>
-          <input id="miEffAcc" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Target Info</label>
-          <input id="miTarget" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Priority (i8)</label>
-          <input id="miPriority" type="number" min="-128" max="127" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-        <div>
-          <label class="block text-[10px] uppercase opacity-65 mb-1">Attack Params</label>
-          <input id="miParams" type="number" min="0" max="255" class="w-full mono font-bold rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-white outline-none" />
-        </div>
-      </div>
+        <button id="openPointersBtn" type="button" class="rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          ⚙ Pointers
+        </button>
 
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <span id="moveSaveFeedback" class="text-[11px] text-emerald-300 font-medium"></span>
-        <button id="saveMoveInfoBtn" type="button" class="rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold px-4 py-2 shadow transition cursor-pointer">
-          ✓ Save Move
+        <button id="openMoveInfoBtn" type="button" class="rounded-xl bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          ⚔ Move Info
+        </button>
+
+        <button id="openRomTweaksBtn" type="button" class="rounded-xl bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          🧪 FRLG Tweaks
+        </button>
+
+        <button id="openHubBtn" type="button" class="rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          🌐 Hub
+        </button>
+
+        <label class="cursor-pointer rounded-xl bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] text-xs font-bold px-3.5 py-2 shadow transition">
+          <span>Open .GBA</span>
+          <input id="romFileInput" type="file" accept=".gba,.bin,.rom,.toml,application/octet-stream,text/plain" class="hidden" />
+        </label>
+
+        <button id="demoBtn" type="button" class="rounded-xl bg-black/30 hover:bg-black/45 text-white text-xs font-semibold px-3 py-2 border border-white/20 transition cursor-pointer">
+          Demo
+        </button>
+
+        <button id="editModeBtn" type="button" class="rounded-xl bg-black/30 hover:bg-black/45 text-white text-xs font-bold px-3 py-2 border border-white/20 transition cursor-pointer">
+          ✎ Edit: OFF
+        </button>
+
+        <button id="exportRomBtn" type="button" class="hidden rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer">
+          ⬇ Save .GBA
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- Community Pokémon Hub Modal -->
-  <div id="hubModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
-    <div class="crt-screen w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-        <div>
-          <h2 id="hubTitle" class="text-lg font-extrabold tracking-tight">🌐 Pokémon Info Hub</h2>
-          <p class="text-[11px] opacity-75">Search, upload (.json), or import complete Pokémon packages into your ROM</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <label class="cursor-pointer rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-2 transition">
-            <span>⬆ Upload JSON</span>
-            <input id="uploadHubJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-          <button id="closeHubBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/20 text-white w-9 h-9 flex items-center justify-center text-sm font-bold cursor-pointer">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-3 flex flex-col sm:flex-row gap-2">
-        <input
-          id="hubSearchInput"
-          type="text"
-          placeholder="Search published Pokémon by name, type, move, or author..."
-          class="flex-1 rounded-xl bg-black/35 border border-white/15 focus:border-sky-400 text-xs sm:text-sm px-3.5 py-2 text-white placeholder-slate-400 outline-none"
-        />
-        <select id="hubTargetSlotSelect" aria-label="Target ROM Slot" class="rounded-xl bg-black/35 border border-white/15 text-xs font-semibold px-3 py-2 text-white outline-none">
-          <option value="1" class="bg-slate-900">Import to Slot #001</option>
-        </select>
-      </div>
-
-      <div id="hubListContainer" class="mt-3 space-y-2 max-h-96 overflow-y-auto pr-1"></div>
-    </div>
-  </div>
-
-  <script>
-    const GEN3_CHARSET = {
-      0x00: ' ', 0x01: 'À', 0x02: 'Á', 0x03: 'Â', 0x04: 'Ç', 0x05: 'È', 0x06: 'É', 0x07: 'Ê',
-      0x08: 'Ë', 0x09: 'Ì', 0x0B: 'Î', 0x0C: 'Ï', 0x0D: 'Ò', 0x0E: 'Ó', 0x0F: 'Ô', 0x10: 'Œ',
-      0x11: 'Ù', 0x12: 'Ú', 0x13: 'Û', 0x14: 'Ñ', 0x15: 'ß', 0x16: 'à', 0x17: 'á', 0x19: 'ç',
-      0x1A: 'è', 0x1B: 'é', 0x1C: 'ê', 0x1D: 'ë', 0x1E: 'ì', 0x20: 'î', 0x21: 'ï', 0x22: 'ò',
-      0x23: 'ó', 0x24: 'ô', 0x25: 'œ', 0x26: 'ù', 0x27: 'ú', 0x28: 'û', 0x29: 'ñ', 0x2D: '&',
-      0x2E: '+', 0x34: '[Lv]', 0x35: '=', 0x36: ';', 0x51: '¿', 0x52: '¡', 0x53: '[PK]',
-      0x54: '[MN]', 0x55: '[PO]', 0x56: '[Ké]', 0x57: '[BL]', 0x58: '[OC]', 0x59: '[K]',
-      0x5A: 'Í', 0x5B: '%', 0x5C: '(', 0x5D: ')', 0x68: 'â', 0x6F: 'í', 0x79: '↑', 0x7A: '↓',
-      0x7B: '←', 0x7C: '→', 0xA1: '0', 0xA2: '1', 0xA3: '2', 0xA4: '3', 0xA5: '4', 0xA6: '5',
-      0xA7: '6', 0xA8: '7', 0xA9: '8', 0xAA: '9', 0xAB: '!', 0xAC: '?', 0xAD: '.', 0xAE: '-',
-      0xAF: '·', 0xB0: '…', 0xB1: '“', 0xB2: '”', 0xB3: '‘', 0xB4: '’', 0xB5: '♂', 0xB6: '♀',
-      0xB7: '$', 0xB8: ',', 0xB9: '×', 0xBA: '/', 0xBB: 'A', 0xBC: 'B', 0xBD: 'C', 0xBE: 'D',
-      0xBF: 'E', 0xC0: 'F', 0xC1: 'G', 0xC2: 'H', 0xC3: 'I', 0xC4: 'J', 0xC5: 'K', 0xC6: 'L',
-      0xC7: 'M', 0xC8: 'N', 0xC9: 'O', 0xCA: 'P', 0xCB: 'Q', 0xCC: 'R', 0xCD: 'S', 0xCE: 'T',
-      0xCF: 'U', 0xD0: 'V', 0xD1: 'W', 0xD2: 'X', 0xD3: 'Y', 0xD4: 'Z', 0xD5: 'a', 0xD6: 'b',
-      0xD7: 'c', 0xD8: 'd', 0xD9: 'e', 0xDA: 'f', 0xDB: 'g', 0xDC: 'h', 0xDD: 'i', 0xDE: 'j',
-      0xDF: 'k', 0xE0: 'l', 0xE1: 'm', 0xE2: 'n', 0xE3: 'o', 0xE4: 'p', 0xE5: 'q', 0xE6: 'r',
-      0xE7: 's', 0xE8: 't', 0xE9: 'u', 0xEA: 'v', 0xEB: 'w', 0xEC: 'x', 0xED: 'y', 0xEE: 'z',
-      0xEF: '▶', 0xF0: ':', 0xF1: 'Ä', 0xF2: 'Ö', 0xF3: 'Ü', 0xF4: 'ä', 0xF5: 'ö', 0xF6: 'ü',
-      0xFE: '\n'
-    };
-
-    const GEN3_REVERSE_CHARSET = (() => {
-      const rev = {};
-      for (const [hexStr, ch] of Object.entries(GEN3_CHARSET)) {
-        if (ch.length === 1) rev[ch] = Number(hexStr);
-      }
-      return rev;
-    })();
-
-    const GEN3_TYPES = {
-      0x00: { name: 'Normal', bg: '#A8A77A', fg: '#111827' },
-      0x01: { name: 'Fighting', bg: '#C22E28', fg: '#FFFFFF' },
-      0x02: { name: 'Flying', bg: '#A98FF3', fg: '#111827' },
-      0x03: { name: 'Poison', bg: '#A33EA1', fg: '#FFFFFF' },
-      0x04: { name: 'Ground', bg: '#E2BF65', fg: '#111827' },
-      0x05: { name: 'Rock', bg: '#B6A136', fg: '#111827' },
-      0x06: { name: 'Bug', bg: '#A6B91A', fg: '#111827' },
-      0x07: { name: 'Ghost', bg: '#735797', fg: '#FFFFFF' },
-      0x08: { name: 'Steel', bg: '#B7B7CE', fg: '#111827' },
-      0x09: { name: '???', bg: '#68A090', fg: '#FFFFFF' },
-      0x0A: { name: 'Fire', bg: '#EE8130', fg: '#111827' },
-      0x0B: { name: 'Water', bg: '#6390F0', fg: '#FFFFFF' },
-      0x0C: { name: 'Grass', bg: '#7AC74C', fg: '#111827' },
-      0x0D: { name: 'Electric', bg: '#F7D02C', fg: '#111827' },
-      0x0E: { name: 'Psychic', bg: '#F95587', fg: '#FFFFFF' },
-      0x0F: { name: 'Ice', bg: '#96D9D6', fg: '#111827' },
-      0x10: { name: 'Dragon', bg: '#6F35FC', fg: '#FFFFFF' },
-      0x11: { name: 'Dark', bg: '#705746', fg: '#FFFFFF' }
-    };
-
-    const TARGET_DESCRIPTIONS = {
-      0x00: 'the selected target',
-      0x01: 'a target depending on the attack',
-      0x02: 'an unused target slot',
-      0x04: 'a random target',
-      0x08: 'both foes',
-      0x10: 'the user',
-      0x20: 'both foes and partner',
-      0x40: 'the opponent field'
-    };
-
-    const GEN3_EGG_GROUPS = {
-      0: 'None', 1: 'Monster', 2: 'Water 1', 3: 'Bug', 4: 'Flying', 5: 'Field',
-      6: 'Fairy', 7: 'Grass', 8: 'Human-Like', 9: 'Water 3', 10: 'Mineral',
-      11: 'Amorphous', 12: 'Water 2', 13: 'Ditto', 14: 'Dragon', 15: 'Undiscovered'
-    };
-
-    const EVO_METHODS = {
-      1: () => 'High Friendship',
-      2: () => 'High Friendship (Day)',
-      3: () => 'High Friendship (Night)',
-      4: (p) => `Level ${p}`,
-      5: () => 'Trade',
-      6: (p) => `Trade holding ${getItemName(p)}`,
-      7: (p) => `Use ${getItemName(p)}`,
-      8: (p) => `Level ${p} (Atk > Def)`,
-      9: (p) => `Level ${p} (Atk = Def)`,
-      10: (p) => `Level ${p} (Atk < Def)`,
-      11: (p) => `Level ${p} (Silcoon PV)`,
-      12: (p) => `Level ${p} (Cascoon PV)`,
-      13: (p) => `Level ${p} (Ninjask)`,
-      14: (p) => `Level ${p} (Empty Slot / Shedinja)`,
-      15: (p) => `Max Beauty (${p})`,
-      254: (p) => p ? `Mega (${getItemName(p)})` : 'Mega'
-    };
-
-    const EVO_METHOD_NAMES = {
-      1: 'High Friendship', 2: 'Friendship (Day)', 3: 'Friendship (Night)',
-      4: 'Level Up', 5: 'Trade', 6: 'Trade w/ Item', 7: 'Use Item',
-      8: 'Level (Atk > Def)', 9: 'Level (Atk = Def)', 10: 'Level (Atk < Def)',
-      11: 'Level (Silcoon PV)', 12: 'Level (Cascoon PV)', 13: 'Level (Ninjask)',
-      14: 'Level (Shedinja)', 15: 'Max Beauty',
-      254: 'Mega'
-    };
-
-    const ITEM_EVO_METHODS = new Set([6, 7, 254]);
-
-    const state = {
-      romBytes: null,
-      romView: null,
-      romName: '',
-      hasMegaPatch: false,
-      namesOffset: null,
-      statsOffset: null,
-      frontSpritesOffset: null,
-      backSpritesOffset: null,
-      normalPalOffset: null,
-      shinyPalOffset: null,
-      backNormalPalOffset: null,
-      abilitiesOffset: null,
-      itemsOffset: null,
-      itemCount: 377,
-      moveNamesOffset: null,
-      moveTableOffset: null,
-      pokedexEntriesOffset: null,
-      levelUpLearnsetsOffset: null,
-      evolutionsOffset: null,
-      dexNumbersOffset: null,
-      cursorOffset: 0x080000,
-      entries: [],
-      demoSpriteUrlsByIndex: {},
-      hubPackages: [],
-      selectedIndex: null,
-      modalPage: 'stats',
-      editMode: false,
-      hasUnsavedChanges: false
-    };
-
-    const els = {
-      dropZone: document.getElementById('dropZone'),
-      romBadge: document.getElementById('romBadge'),
-      themeSelect: document.getElementById('themeSelect'),
-      openMoveInfoBtn: document.getElementById('openMoveInfoBtn'),
-      openHubBtn: document.getElementById('openHubBtn'),
-      romFileInput: document.getElementById('romFileInput'),
-      demoBtn: document.getElementById('demoBtn'),
-      editModeBtn: document.getElementById('editModeBtn'),
-      exportRomBtn: document.getElementById('exportRomBtn'),
-      searchInput: document.getElementById('searchInput'),
-      clearSearchBtn: document.getElementById('clearSearchBtn'),
-      countSlider: document.getElementById('countSlider'),
-      countValue: document.getElementById('countValue'),
-      toggleFiltersBtn: document.getElementById('toggleFiltersBtn'),
-      activeFiltersBadge: document.getElementById('activeFiltersBadge'),
-      filtersDropdownMenu: document.getElementById('filtersDropdownMenu'),
-      typeFilter: document.getElementById('typeFilter'),
-      evoFilter: document.getElementById('evoFilter'),
-      sortSelect: document.getElementById('sortSelect'),
-      shownCount: document.getElementById('shownCount'),
-      evoMethodFilter: document.getElementById('evoMethodFilter'),
-      abilityFilter: document.getElementById('abilityFilter'),
-      eggGroupFilter: document.getElementById('eggGroupFilter'),
-      bstMinInput: document.getElementById('bstMinInput'),
-      bstMaxInput: document.getElementById('bstMaxInput'),
-      moveFilterInput: document.getElementById('moveFilterInput'),
-      resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-      pokemonList: document.getElementById('pokemonList'),
-      statusText: document.getElementById('statusText'),
-      speciesModal: document.getElementById('speciesModal'),
-      closeModalBtn: document.getElementById('closeModalBtn'),
-      downloadMonBtn: document.getElementById('downloadMonBtn'),
-      publishMonBtn: document.getElementById('publishMonBtn'),
-      modalIndex: document.getElementById('modalIndex'),
-      modalTypes: document.getElementById('modalTypes'),
-      modalTypeEditors: document.getElementById('modalTypeEditors'),
-      editType1: document.getElementById('editType1'),
-      editType2: document.getElementById('editType2'),
-      modalTitle: document.getElementById('modalTitle'),
-      editNameInput: document.getElementById('editNameInput'),
-      frontNormCanvas: document.getElementById('frontNormCanvas'),
-      frontShinyCanvas: document.getElementById('frontShinyCanvas'),
-      backNormCanvas: document.getElementById('backNormCanvas'),
-      backShinyCanvas: document.getElementById('backShinyCanvas'),
-      importSpriteLabel: document.getElementById('importSpriteLabel'),
-      spriteFileInput: document.getElementById('spriteFileInput'),
-      modalAbility1: document.getElementById('modalAbility1'),
-      modalAbility2: document.getElementById('modalAbility2'),
-      editAbility1: document.getElementById('editAbility1'),
-      editAbility2: document.getElementById('editAbility2'),
-      tabStatsBtn: document.getElementById('tabStatsBtn'),
-      tabDetailsBtn: document.getElementById('tabDetailsBtn'),
-      tabDexBtn: document.getElementById('tabDexBtn'),
-      tabMovesBtn: document.getElementById('tabMovesBtn'),
-      pageStats: document.getElementById('pageStats'),
-      pageDetails: document.getElementById('pageDetails'),
-      pageDex: document.getElementById('pageDex'),
-      pageMoves: document.getElementById('pageMoves'),
-      statBarsContainer: document.getElementById('statBarsContainer'),
-      detailCatchRate: document.getElementById('detailCatchRate'),
-      editCatchRate: document.getElementById('editCatchRate'),
-      detailBaseExp: document.getElementById('detailBaseExp'),
-      editBaseExp: document.getElementById('editBaseExp'),
-      detailFriendship: document.getElementById('detailFriendship'),
-      editFriendship: document.getElementById('editFriendship'),
-      detailHatch: document.getElementById('detailHatch'),
-      editHatch: document.getElementById('editHatch'),
-      detailEggGroups: document.getElementById('detailEggGroups'),
-      editEggGroupsBox: document.getElementById('editEggGroupsBox'),
-      editEggGroup1: document.getElementById('editEggGroup1'),
-      editEggGroup2: document.getElementById('editEggGroup2'),
-      evoCountBadge: document.getElementById('evoCountBadge'),
-      addEvoBtn: document.getElementById('addEvoBtn'),
-      evolutionsContainer: document.getElementById('evolutionsContainer'),
-      dexCategoryText: document.getElementById('dexCategoryText'),
-      dexNumberBadge: document.getElementById('dexNumberBadge'),
-      dexHeightText: document.getElementById('dexHeightText'),
-      dexWeightText: document.getElementById('dexWeightText'),
-      dexFlavorText: document.getElementById('dexFlavorText'),
-      learnsetNoteBadge: document.getElementById('learnsetNoteBadge'),
-      movesCountBadge: document.getElementById('movesCountBadge'),
-      addMoveBtn: document.getElementById('addMoveBtn'),
-      movesContainer: document.getElementById('movesContainer'),
-      editSaveBar: document.getElementById('editSaveBar'),
-      editSaveHint: document.getElementById('editSaveHint'),
-      applySpeciesEditsBtn: document.getElementById('applySpeciesEditsBtn'),
-      moveInfoModal: document.getElementById('moveInfoModal'),
-      closeMoveInfoBtn: document.getElementById('closeMoveInfoBtn'),
-      movePointerStatus: document.getElementById('movePointerStatus'),
-      moveInfoIdInput: document.getElementById('moveInfoIdInput'),
-      moveInfoNameInput: document.getElementById('moveInfoNameInput'),
-      moveWhatItDoesBox: document.getElementById('moveWhatItDoesBox'),
-      miEffect: document.getElementById('miEffect'),
-      miPower: document.getElementById('miPower'),
-      miType: document.getElementById('miType'),
-      miAccuracy: document.getElementById('miAccuracy'),
-      miPp: document.getElementById('miPp'),
-      miEffAcc: document.getElementById('miEffAcc'),
-      miTarget: document.getElementById('miTarget'),
-      miPriority: document.getElementById('miPriority'),
-      miParams: document.getElementById('miParams'),
-      moveSaveFeedback: document.getElementById('moveSaveFeedback'),
-      saveMoveInfoBtn: document.getElementById('saveMoveInfoBtn'),
-      hubModal: document.getElementById('hubModal'),
-      closeHubBtn: document.getElementById('closeHubBtn'),
-      uploadHubJsonInput: document.getElementById('uploadHubJsonInput'),
-      hubSearchInput: document.getElementById('hubSearchInput'),
-      hubTargetSlotSelect: document.getElementById('hubTargetSlotSelect'),
-      hubListContainer: document.getElementById('hubListContainer')
-    };
-
-    function formatListNumber(listIdx) {
-      return String(Math.max(0, listIdx - 1)).padStart(3, '0');
-    }
-
-    function gbaPtrToOffset(ptr, romLength) {
-      if (typeof ptr !== 'number' || !Number.isFinite(ptr)) return null;
-      if (ptr >= 0x08000000 && ptr < 0x0A000000) {
-        const off = ptr - 0x08000000;
-        return off >= 0 && off < romLength ? off : null;
-      }
-      if (ptr > 0 && ptr < romLength) {
-        return ptr;
-      }
-      return null;
-    }
-
-    // Reads a 32-bit little-endian GBA pointer at `offset` (e.g. C0 00 81 08 -> 0x088100C0 -> offset 0x8100C0)
-    function readPointerAt(offset) {
-      if (!state.romView || !state.romBytes || offset < 0 || offset + 4 > state.romBytes.length) return null;
-      const ptr = state.romView.getUint32(offset, true);
-      return gbaPtrToOffset(ptr, state.romBytes.length);
-    }
-
-    // Scans the ROM for a pointer table whose entries point to LZ77 (0x10) sprite or palette blocks
-    function findLz77PointerTable(preferredOffset, expectedDecompSize, minEntries = 10) {
-      if (preferredOffset != null && state.romView && state.romBytes) {
-        let pointerLikeCount = 0;
-        for (let i = 0; i < minEntries; i++) {
-          const entryOff = preferredOffset + i * 8;
-          if (entryOff + 4 > state.romBytes.length) break;
-          const target = readPointerAt(entryOff);
-          if (target != null) {
-            pointerLikeCount++;
-          }
-        }
-        // Trust the ROM's pointer table at the standard offset when its entries are valid ROM pointers
-        if (pointerLikeCount >= Math.min(3, minEntries)) {
-          return preferredOffset;
-        }
-      }
-
-      if (!state.romView || !state.romBytes) return preferredOffset;
-      const limit = Math.max(0, state.romBytes.length - minEntries * 8);
-      for (let off = 0x100; off < limit; off += 4) {
-        const firstTarget = readPointerAt(off);
-        if (firstTarget == null || !hasLz77HeaderAt(firstTarget, expectedDecompSize)) continue;
-
-        let matches = 1;
-        for (let i = 1; i < minEntries; i++) {
-          const nextTarget = readPointerAt(off + i * 8);
-          if (nextTarget != null && hasLz77HeaderAt(nextTarget, expectedDecompSize)) {
-            matches++;
-          }
-        }
-        if (matches >= Math.min(5, minEntries)) {
-          return off;
-        }
-      }
-      return preferredOffset;
-    }
-
-    // Checks if `offset` (or `offset + 4` if prefixed by a word) starts a GBA LZ77 (0x10) stream
-    function resolveLz77StreamOffset(offset, expectedSize = null) {
-      if (!state.romBytes || offset == null || offset < 0 || offset + 4 > state.romBytes.length) {
-        return null;
-      }
-      const candidates = [offset, offset + 4];
-      for (const cand of candidates) {
-        if (cand + 4 > state.romBytes.length) continue;
-        if (state.romBytes[cand] !== 0x10) continue;
-        const size =
-          state.romBytes[cand + 1] |
-          (state.romBytes[cand + 2] << 8) |
-          (state.romBytes[cand + 3] << 16);
-        if (size <= 0 || size > 0x20000) continue;
-        if (expectedSize != null && size !== expectedSize) continue;
-        return cand;
-      }
-      return null;
-    }
-
-    function hasLz77HeaderAt(offset, expectedSize = null) {
-      return resolveLz77StreamOffset(offset, expectedSize) != null;
-    }
-
-    function decodeGen3String(offset, maxChars = 12) {
-      if (!state.romBytes || offset == null || offset < 0 || offset >= state.romBytes.length) {
-        return '';
-      }
-      let out = '';
-      for (let i = 0; i < maxChars && offset + i < state.romBytes.length; i++) {
-        const b = state.romBytes[offset + i];
-        if (b === 0xFF) break;
-        out += GEN3_CHARSET[b] ?? '?';
-      }
-      return out.replace(/^[ \t]+|[ \t]+$/g, '');
-    }
-
-    function encodeGen3String(str, length = 11) {
-      const buf = new Uint8Array(length);
-      buf.fill(0xFF);
-      for (let i = 0; i < Math.min(str.length, length - 1); i++) {
-        const ch = str[i];
-        buf[i] = GEN3_REVERSE_CHARSET[ch] ?? 0xAC;
-      }
-      return buf;
-    }
-
-    function getAbilityName(abilityId) {
-      if (!abilityId) return 'None';
-      if (state.abilitiesOffset != null) {
-        const name = decodeGen3String(state.abilitiesOffset + abilityId * 13, 12);
-        if (name) return name;
-      }
-      return `Ability #${abilityId}`;
-    }
-
-    function getMoveName(moveId) {
-      if (!moveId) return '—';
-      if (state.moveNamesOffset != null) {
-        const name = decodeGen3String(state.moveNamesOffset + moveId * 13, 12);
-        if (name) return name;
-      }
-      return `Move #${moveId}`;
-    }
-
-    // Gen 3 Item structure is 44 bytes; item name is a 14-byte Gen 3 string at offset 0x00
-    function getItemName(itemId) {
-      if (!itemId) return 'None';
-      if (state.itemsOffset != null && state.romBytes) {
-        const off = state.itemsOffset + itemId * 44;
-        if (off >= 0 && off + 14 <= state.romBytes.length) {
-          const name = decodeGen3String(off, 13);
-          if (name) return name;
-        }
-      }
-      return `Item #${itemId}`;
-    }
-
-    function readSpeciesStruct(index) {
-      if (state.statsOffset == null || !state.romBytes) return null;
-      const base = state.statsOffset + index * 28;
-      if (base + 28 > state.romBytes.length) return null;
-      const b = state.romBytes;
-
-      const hp = b[base + 0x00];
-      const atk = b[base + 0x01];
-      const def = b[base + 0x02];
-      const spe = b[base + 0x03];
-      const spa = b[base + 0x04];
-      const spd = b[base + 0x05];
-      const type1 = b[base + 0x06];
-      const type2 = b[base + 0x07];
-      const catchRate = b[base + 0x08];
-      const baseExp = b[base + 0x09];
-      const eggCycles = b[base + 0x11];
-      const baseFriendship = b[base + 0x12];
-      const eggGroup1 = b[base + 0x14];
-      const eggGroup2 = b[base + 0x15];
-      const ability1 = b[base + 0x16];
-      const ability2 = b[base + 0x17];
-
-      return {
-        hp, atk, def, spe, spa, spd,
-        bst: hp + atk + def + spe + spa + spd,
-        type1, type2, catchRate, baseExp,
-        eggCycles, baseFriendship, eggGroup1, eggGroup2,
-        ability1, ability2
-      };
-    }
-
-    // Detects if a Mega Evolution patch (method 254) is present in the ROM's evolution table
-    function detectMegaPatchInRom() {
-      if (!state.romView || !state.romBytes || state.evolutionsOffset == null) return false;
-      const maxSpecies = Math.min(1024, Math.floor((state.romBytes.length - state.evolutionsOffset) / 40));
-      for (let idx = 0; idx < maxSpecies; idx++) {
-        const base = state.evolutionsOffset + idx * 40;
-        for (let slot = 0; slot < 5; slot++) {
-          const off = base + slot * 8;
-          const method = state.romView.getUint16(off + 0, true);
-          const target = state.romView.getUint16(off + 4, true);
-          if (method === 254 && target > 0) {
-            return true;
-          }
-        }
-      }
-      return false;
-    }
-
-    function readSpeciesEvolutions(index) {
-      if (state.evolutionsOffset == null || !state.romView) return [];
-      const base = state.evolutionsOffset + index * 40;
-      if (base + 40 > state.romBytes.length) return [];
-
-      const evos = [];
-      for (let slot = 0; slot < 5; slot++) {
-        const off = base + slot * 8;
-        const method = state.romView.getUint16(off + 0, true);
-        const param = state.romView.getUint16(off + 2, true);
-        const targetSpecies = state.romView.getUint16(off + 4, true);
-        if (method === 0 || targetSpecies === 0 || targetSpecies > 1024) continue;
-        if (method === 254 && !state.hasMegaPatch) continue;
-        const descFn = EVO_METHODS[method];
-        evos.push({
-          method, param, targetSpecies,
-          condition: descFn ? descFn(param) : `Method #${method} (${param})`
-        });
-      }
-      return evos;
-    }
-
-    function readPokedexNumberForSlot(slotIndex) {
-      if (state.dexNumbersOffset != null && state.romView) {
-        const lookupIdx = Math.max(0, slotIndex - 1);
-        const off = state.dexNumbersOffset + lookupIdx * 2;
-        if (off + 2 <= state.romBytes.length) {
-          const val = state.romView.getUint16(off, true);
-          if (val > 0 && val < 2000) return val;
-        }
-      }
-      return Math.max(0, slotIndex - 1);
-    }
-
-    function readPokedexEntry(dexNum) {
-      if (state.pokedexEntriesOffset == null || !state.romView || dexNum <= 0) return null;
-
-      // Gen 3 Pokédex data structure:
-      // 0x00: Category (12 bytes)
-      // 0x0C: Height in 10^-1 m (uint16, 2 bytes)
-      // 0x0E: Weight in 10^-1 kg (uint16, 2 bytes)
-      // 0x10: Description pointer #1 (uint32, 4 bytes)
-      // Ruby/Sapphire/FRLG (36 bytes): 0x14 Desc ptr #2 (4 bytes), 0x18 Pad (2), 0x1A Mon scale (2), 0x1C Mon offset (2), 0x1E Trainer scale (2), 0x20 Trainer offset (2), 0x22 Pad (2)
-      // Emerald (32 bytes): 0x14 Pad (2), 0x16 Mon scale (2), 0x18 Mon offset (2), 0x1A Trainer scale (2), 0x1C Trainer offset (2), 0x1E Pad (2)
-      const rsBase = state.pokedexEntriesOffset + dexNum * 36;
-      const emBase = state.pokedexEntriesOffset + dexNum * 32;
-
-      let base = rsBase;
-      let stride = 36;
-      let descPtr1 = 0;
-      let descPtr2 = 0;
-      let monScale = 0;
-      let monOffset = 0;
-
-      if (rsBase + 36 <= state.romBytes.length) {
-        const p1 = state.romView.getUint32(rsBase + 0x10, true);
-        const p2 = state.romView.getUint32(rsBase + 0x14, true);
-        const p1Valid = gbaPtrToOffset(p1, state.romBytes.length) != null;
-        const p2Valid = gbaPtrToOffset(p2, state.romBytes.length) != null;
-
-        if (!p1Valid && !p2Valid && emBase + 32 <= state.romBytes.length) {
-          const emP1 = state.romView.getUint32(emBase + 0x10, true);
-          if (gbaPtrToOffset(emP1, state.romBytes.length) != null) {
-            base = emBase;
-            stride = 32;
-            descPtr1 = emP1;
-            monScale = state.romView.getUint16(emBase + 0x16, true);
-            monOffset = state.romView.getInt16(emBase + 0x18, true);
-          } else {
-            descPtr1 = p1;
-            descPtr2 = p2;
-            monScale = state.romView.getUint16(rsBase + 0x1A, true);
-            monOffset = state.romView.getInt16(rsBase + 0x1C, true);
-          }
-        } else {
-          descPtr1 = p1;
-          descPtr2 = p2;
-          monScale = state.romView.getUint16(rsBase + 0x1A, true);
-          monOffset = state.romView.getInt16(rsBase + 0x1C, true);
-        }
-      } else if (emBase + 32 <= state.romBytes.length) {
-        base = emBase;
-        stride = 32;
-        descPtr1 = state.romView.getUint32(emBase + 0x10, true);
-        monScale = state.romView.getUint16(emBase + 0x16, true);
-        monOffset = state.romView.getInt16(emBase + 0x18, true);
-      } else {
-        return null;
-      }
-
-      if (base + stride > state.romBytes.length) return null;
-
-      const category = decodeGen3String(base + 0x00, 12);
-      const heightDecimeters = state.romView.getUint16(base + 0x0C, true);
-      const weightHectograms = state.romView.getUint16(base + 0x0E, true);
-      const descOff1 = gbaPtrToOffset(descPtr1, state.romBytes.length);
-      const descOff2 = descPtr2 ? gbaPtrToOffset(descPtr2, state.romBytes.length) : null;
-      const desc1 = descOff1 != null ? decodeGen3String(descOff1, 180) : '';
-      const desc2 = descOff2 != null ? decodeGen3String(descOff2, 180) : '';
-      const description = [desc1, desc2].filter(Boolean).join(' ').trim();
-
-      return {
-        dexNum,
-        category,
-        heightMeters: (heightDecimeters / 10).toFixed(1),
-        weightKg: (weightHectograms / 10).toFixed(1),
-        description,
-        monScale,
-        monOffset
-      };
-    }
-
-    // Reads a species' level-up moveset. If all entries are level 0, uses the next entry's move ID
-    // as the move's level and removes that next entry, flagging `allLevelZero` so saving restores it.
-    function readSpeciesLevelUpMoves(index) {
-      if (state.levelUpLearnsetsOffset == null || !state.romView || !state.romBytes) {
-        return { moves: [], allLevelZero: false };
-      }
-      const ptrOff = state.levelUpLearnsetsOffset + index * 4;
-      if (ptrOff < 0 || ptrOff + 4 > state.romBytes.length) {
-        return { moves: [], allLevelZero: false };
-      }
-      const rawWord = state.romView.getUint32(ptrOff, true);
-      let learnsetOff = gbaPtrToOffset(rawWord, state.romBytes.length);
-      if (learnsetOff == null && rawWord > 0 && rawWord < state.romBytes.length) {
-        learnsetOff = rawWord;
-      }
-
-      const rawMoves = [];
-      if (learnsetOff != null && learnsetOff >= 0) {
-        for (let i = 0; i < 80 && learnsetOff + i * 2 + 2 <= state.romBytes.length; i++) {
-          const packed = state.romView.getUint16(learnsetOff + i * 2, true);
-          if (packed === 0xFFFF) break;
-          const moveId = packed & 0x01FF;
-          const level = (packed >> 9) & 0x7F;
-          if (moveId > 0) {
-            rawMoves.push({ level, moveId });
-          }
-        }
-      }
-
-      const allLevelZero = rawMoves.length > 0 && rawMoves.every(m => m.level === 0);
-      const moves = [];
-      if (allLevelZero) {
-        for (let i = 0; i < rawMoves.length; i++) {
-          const curr = rawMoves[i];
-          const next = rawMoves[i + 1];
-          const resolvedLevel = next ? next.moveId : 0;
-          moves.push({
-            level: resolvedLevel,
-            moveId: curr.moveId,
-            name: getMoveName(curr.moveId)
-          });
-          if (next) i++;
-        }
-      } else {
-        for (const m of rawMoves) {
-          moves.push({
-            level: m.level,
-            moveId: m.moveId,
-            name: getMoveName(m.moveId)
-          });
-        }
-      }
-
-      const existing = state.entries.find(e => e.index === index);
-      if (existing) {
-        existing.allLevelZeroMoves = allLevelZero;
-      }
-
-      return { moves, allLevelZero };
-    }
-
-    // Reads 12-byte move structure from the table pointed to by 0x0001CC
-    function readMoveEntry(moveId) {
-      if (state.moveTableOffset == null || !state.romView || !state.romBytes) return null;
-      const off = state.moveTableOffset + moveId * 12;
-      if (off < 0 || off + 12 > state.romBytes.length) return null;
-      return {
-        effect: state.romView.getUint16(off + 0, true),
-        power: state.romView.getUint8(off + 2),
-        type: state.romView.getUint8(off + 3),
-        accuracy: state.romView.getUint8(off + 4),
-        pp: state.romView.getUint8(off + 5),
-        effectAccuracy: state.romView.getUint8(off + 6),
-        targetInfo: state.romView.getUint8(off + 7),
-        priority: state.romView.getInt8(off + 8),
-        attackParams: state.romView.getUint8(off + 9)
-      };
-    }
-
-    // Writes 12-byte move structure back to the table pointed to by 0x0001CC
-    function writeMoveEntry(moveId, data) {
-      if (state.moveTableOffset == null || !state.romView || !state.romBytes) return false;
-      const off = state.moveTableOffset + moveId * 12;
-      if (off < 0 || off + 12 > state.romBytes.length) return false;
-      state.romView.setUint16(off + 0, Math.max(0, Math.min(65535, Number(data.effect) || 0)), true);
-      state.romView.setUint8(off + 2, Math.max(0, Math.min(255, Number(data.power) || 0)));
-      state.romView.setUint8(off + 3, Math.max(0, Math.min(255, Number(data.type) || 0)));
-      state.romView.setUint8(off + 4, Math.max(0, Math.min(255, Number(data.accuracy) || 0)));
-      state.romView.setUint8(off + 5, Math.max(0, Math.min(255, Number(data.pp) || 0)));
-      state.romView.setUint8(off + 6, Math.max(0, Math.min(255, Number(data.effectAccuracy) || 0)));
-      state.romView.setUint8(off + 7, Math.max(0, Math.min(255, Number(data.targetInfo) || 0)));
-      state.romView.setInt8(off + 8, Math.max(-128, Math.min(127, Number(data.priority) || 0)));
-      state.romView.setUint8(off + 9, Math.max(0, Math.min(255, Number(data.attackParams) || 0)));
-      state.romView.setUint16(off + 10, 0x0000, true);
-      return true;
-    }
-
-    function updateMoveSummaryText() {
-      const moveId = Number(els.moveInfoIdInput.value) || 0;
-      const name = (els.moveInfoNameInput.value || '').trim() || getMoveName(moveId);
-      const power = Number(els.miPower.value) || 0;
-      const typeId = Number(els.miType.value) || 0;
-      const acc = Number(els.miAccuracy.value) || 0;
-      const pp = Number(els.miPp.value) || 0;
-      const effAcc = Number(els.miEffAcc.value) || 0;
-      const target = Number(els.miTarget.value) || 0;
-      const priority = Number(els.miPriority.value) || 0;
-      const effect = Number(els.miEffect.value) || 0;
-      const params = Number(els.miParams.value) || 0;
-
-      const typeLabel = GEN3_TYPES[typeId]?.name || `Type #${typeId}`;
-      const targetLabel = TARGET_DESCRIPTIONS[target] || `target byte 0x${target.toString(16).toUpperCase()}`;
-      const accLabel = acc === 0 ? '100% accuracy (0)' : `${acc}% accuracy`;
-      const prioLabel = priority === 0 ? 'normal priority' : `${priority > 0 ? '+' : ''}${priority} priority`;
-      const effLabel = effAcc > 0
-        ? `${effAcc}% effect chance (Effect #${effect}, Params 0x${params.toString(16).toUpperCase()})`
-        : `Effect #${effect} (Params 0x${params.toString(16).toUpperCase()})`;
-
-      if (power > 0) {
-        els.moveWhatItDoesBox.textContent =
-          `${name} is a ${typeLabel}-type attack with ${power} Power targeting ${targetLabel}. It has ${pp} PP, ${accLabel}, and ${prioLabel}, using ${effLabel}.`;
-      } else {
-        els.moveWhatItDoesBox.textContent =
-          `${name} is a ${typeLabel}-type non-damaging move targeting ${targetLabel}. It has ${pp} PP, ${accLabel}, and ${prioLabel}, using ${effLabel}.`;
-      }
-    }
-
-    function loadMoveIntoInspector(moveId) {
-      const id = Math.max(0, Math.min(511, Number(moveId) || 0));
-      els.moveInfoIdInput.value = String(id);
-      els.moveInfoNameInput.value = getMoveName(id);
-
-      const d = readMoveEntry(id) || {
-        effect: 0, power: 40, type: 0, accuracy: 100, pp: 35,
-        effectAccuracy: 0, targetInfo: 0, priority: 0, attackParams: 0
-      };
-
-      els.miEffect.value = String(d.effect);
-      els.miPower.value = String(d.power);
-      els.miType.value = String(d.type);
-      els.miAccuracy.value = String(d.accuracy);
-      els.miPp.value = String(d.pp);
-      els.miEffAcc.value = String(d.effectAccuracy);
-      els.miTarget.value = String(d.targetInfo);
-      els.miPriority.value = String(d.priority);
-      els.miParams.value = String(d.attackParams);
-
-      els.movePointerStatus.textContent = state.moveTableOffset != null
-        ? `Pointer 0x0001CC → Table: 0x${state.moveTableOffset.toString(16).toUpperCase()}`
-        : 'Pointer 0x0001CC → Table: Not found in ROM';
-      els.moveSaveFeedback.textContent = '';
-      updateMoveSummaryText();
-    }
-
-    function openMoveInfoModal(initialMoveId = 1) {
-      loadMoveIntoInspector(initialMoveId);
-      els.moveInfoModal.classList.remove('hidden');
-      els.moveInfoModal.classList.add('flex');
-    }
-
-    function closeMoveInfoModal() {
-      els.moveInfoModal.classList.add('hidden');
-      els.moveInfoModal.classList.remove('flex');
-    }
-
-    function decompressLz77Gba(offset) {
-      if (!state.romBytes || offset == null || offset + 4 > state.romBytes.length) return null;
-      const streamOff = resolveLz77StreamOffset(offset);
-      if (streamOff == null) return null;
-
-      const decompSize =
-        state.romBytes[streamOff + 1] |
-        (state.romBytes[streamOff + 2] << 8) |
-        (state.romBytes[streamOff + 3] << 16);
-
-      if (decompSize <= 0 || decompSize > 0x20000) return null;
-
-      const out = new Uint8Array(decompSize);
-      let src = streamOff + 4;
-      let dst = 0;
-
-      while (dst < decompSize && src < state.romBytes.length) {
-        const flags = state.romBytes[src++];
-        for (let bit = 7; bit >= 0 && dst < decompSize; bit--) {
-          if ((flags & (1 << bit)) === 0) {
-            if (src >= state.romBytes.length) break;
-            out[dst++] = state.romBytes[src++];
-          } else {
-            if (src + 1 >= state.romBytes.length) break;
-            const b1 = state.romBytes[src++];
-            const b2 = state.romBytes[src++];
-            const length = ((b1 >> 4) & 0x0F) + 3;
-            const disp = (((b1 & 0x0F) << 8) | b2) + 1;
-            for (let k = 0; k < length && dst < decompSize; k++) {
-              out[dst] = dst - disp >= 0 ? out[dst - disp] : 0;
-              dst++;
-            }
-          }
-        }
-      }
-      return out;
-    }
-
-    function getSpriteTiles(index, isBack = false) {
-      const tableOffset = isBack && state.backSpritesOffset != null
-        ? state.backSpritesOffset
-        : state.frontSpritesOffset;
-      if (tableOffset == null || !state.romView) return null;
-
-      const entryOff = tableOffset + index * 8;
-      if (entryOff + 8 > state.romBytes.length) return null;
-
-      const dataPtr = state.romView.getUint32(entryOff, true);
-      const dataOff = gbaPtrToOffset(dataPtr, state.romBytes.length);
-      if (dataOff == null) return null;
-
-      const decomp = decompressLz77Gba(dataOff);
-      if (decomp && decomp.length >= 2048) return decomp;
-      if (decomp && decomp.length > 0) {
-        const padded = new Uint8Array(2048);
-        padded.set(decomp.subarray(0, 2048));
-        return padded;
-      }
-      if (dataOff + 2048 <= state.romBytes.length) {
-        return state.romBytes.subarray(dataOff, dataOff + 2048);
-      }
-      return null;
-    }
-
-    function getPaletteColors(index, shiny = false, isBack = false) {
-      let tableOffset;
-      if (shiny) {
-        tableOffset = state.shinyPalOffset != null ? state.shinyPalOffset : state.normalPalOffset;
-      } else if (isBack && state.backNormalPalOffset != null) {
-        tableOffset = state.backNormalPalOffset;
-      } else {
-        tableOffset = state.normalPalOffset;
-      }
-
-      if (tableOffset == null || !state.romView) return null;
-      const entryOff = tableOffset + index * 8;
-      if (entryOff + 8 > state.romBytes.length) return null;
-
-      const palPtr = state.romView.getUint32(entryOff, true);
-      const palOff = gbaPtrToOffset(palPtr, state.romBytes.length);
-      if (palOff == null) return null;
-
-      let rawPal = decompressLz77Gba(palOff);
-      if (!rawPal) {
-        if (palOff + 32 > state.romBytes.length) return null;
-        rawPal = state.romBytes.subarray(palOff, palOff + 32);
-      }
-      if (rawPal.length < 32) return null;
-
-      const colors = [];
-      for (let i = 0; i < 16; i++) {
-        const bgr = rawPal[i * 2] | (rawPal[i * 2 + 1] << 8);
-        const r = Math.round(((bgr & 0x1F) * 255) / 31);
-        const g = Math.round((((bgr >> 5) & 0x1F) * 255) / 31);
-        const b = Math.round((((bgr >> 10) & 0x1F) * 255) / 31);
-        colors.push([r, g, b, i === 0 ? 0 : 255]);
-      }
-      return colors;
-    }
-
-    function renderSpriteToCanvas(canvas, index, shiny, isBack) {
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 64, 64);
-
-      const drawProceduralFallback = () => {
-        const pal = getPaletteColors(index, shiny, isBack) || [
-          [0, 0, 0, 0],
-          [18, 22, 32, 255],
-          [56, 189, 248, 255],
-          [250, 204, 21, 255],
-          [248, 250, 252, 255]
-        ];
-        const img = ctx.createImageData(64, 64);
-        const px = img.data;
-        const seed = index + (shiny ? 7 : 0) + (isBack ? 13 : 0);
-        for (let y = 0; y < 64; y++) {
-          for (let x = 0; x < 64; x++) {
-            const sx = isBack ? 63 - x : x;
-            const sy = isBack ? y + 2 : y;
-            const pIdx = sampleDemoPixel(sx, sy, seed);
-            if (!pIdx) continue;
-            const col = pal[pIdx] || pal[2] || [56, 189, 248, 255];
-            const off = (y * 64 + x) * 4;
-            px[off] = col[0];
-            px[off + 1] = col[1];
-            px[off + 2] = col[2];
-            px[off + 3] = 255;
-          }
-        }
-        ctx.imageSmoothingEnabled = false;
-        ctx.putImageData(img, 0, 0);
-      };
-
-      const demoSet = state.demoSpriteUrlsByIndex && state.demoSpriteUrlsByIndex[index];
-      if (demoSet) {
-        const key = isBack
-          ? (shiny ? 'backShiny' : 'backNorm')
-          : (shiny ? 'frontShiny' : 'frontNorm');
-        const primaryUrl = demoSet[key];
-        const fallbackUrl = demoSet.frontNorm;
-        if (primaryUrl) {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => {
-            if (state.selectedIndex !== index && !canvas.closest('#speciesModal')) return;
-            ctx.clearRect(0, 0, 64, 64);
-            ctx.imageSmoothingEnabled = false;
-            const scale = Math.min(64 / (img.width || 64), 64 / (img.height || 64));
-            const dw = Math.max(1, Math.round((img.width || 64) * scale));
-            const dh = Math.max(1, Math.round((img.height || 64) * scale));
-            const dx = Math.floor((64 - dw) / 2);
-            const dy = Math.floor((64 - dh) / 2);
-            ctx.drawImage(img, dx, dy, dw, dh);
-          };
-          img.onerror = () => {
-            if (fallbackUrl && fallbackUrl !== primaryUrl) {
-              const fb = new Image();
-              fb.crossOrigin = 'anonymous';
-              fb.onload = () => {
-                ctx.clearRect(0, 0, 64, 64);
-                ctx.imageSmoothingEnabled = false;
-                const scale = Math.min(64 / (fb.width || 64), 64 / (fb.height || 64));
-                const dw = Math.max(1, Math.round((fb.width || 64) * scale));
-                const dh = Math.max(1, Math.round((fb.height || 64) * scale));
-                const dx = Math.floor((64 - dw) / 2);
-                const dy = Math.floor((64 - dh) / 2);
-                ctx.drawImage(fb, dx, dy, dw, dh);
-              };
-              fb.onerror = drawProceduralFallback;
-              fb.src = fallbackUrl;
-            } else {
-              drawProceduralFallback();
-            }
-          };
-          img.src = primaryUrl;
-          return;
-        }
-      }
-
-      const tiles = getSpriteTiles(index, isBack);
-      const palette = getPaletteColors(index, shiny, isBack);
-
-      if (!tiles || !palette) {
-        drawProceduralFallback();
-        return;
-      }
-
-      const img = ctx.createImageData(64, 64);
-      const px = img.data;
-      let nonZeroCount = 0;
-
-      for (let tileY = 0; tileY < 8; tileY++) {
-        for (let tileX = 0; tileX < 8; tileX++) {
-          const tileOffset = (tileY * 8 + tileX) * 32;
-          for (let row = 0; row < 8; row++) {
-            for (let col = 0; col < 4; col++) {
-              const byteVal = tiles[tileOffset + row * 4 + col] || 0;
-              const lo = byteVal & 0x0F;
-              const hi = (byteVal >> 4) & 0x0F;
-              if (lo !== 0 || hi !== 0) nonZeroCount++;
-
-              const x0 = tileX * 8 + col * 2;
-              const x1 = x0 + 1;
-              const y = tileY * 8 + row;
-
-              const c0 = palette[lo] || [200, 200, 220, lo === 0 ? 0 : 255];
-              const c1 = palette[hi] || [200, 200, 220, hi === 0 ? 0 : 255];
-
-              const p0 = (y * 64 + x0) * 4;
-              px[p0] = c0[0]; px[p0 + 1] = c0[1]; px[p0 + 2] = c0[2]; px[p0 + 3] = lo === 0 ? 0 : 255;
-
-              const p1 = (y * 64 + x1) * 4;
-              px[p1] = c1[0]; px[p1 + 1] = c1[1]; px[p1 + 2] = c1[2]; px[p1 + 3] = hi === 0 ? 0 : 255;
-            }
-          }
-        }
-      }
-
-      if (nonZeroCount === 0) {
-        drawProceduralFallback();
-        return;
-      }
-
-      ctx.putImageData(img, 0, 0);
-    }
-
-    function drawAllSpeciesSprites(index) {
-      renderSpriteToCanvas(els.frontNormCanvas, index, false, false);
-      renderSpriteToCanvas(els.frontShinyCanvas, index, true, false);
-      renderSpriteToCanvas(els.backNormCanvas, index, false, true);
-      renderSpriteToCanvas(els.backShinyCanvas, index, true, true);
-    }
-
-    function compressLz77Gba(rawBytes) {
-      const decompLen = rawBytes.length;
-      const numBlocks = Math.ceil(decompLen / 8);
-      const out = new Uint8Array(4 + numBlocks + decompLen);
-      out[0] = 0x10;
-      out[1] = decompLen & 0xFF;
-      out[2] = (decompLen >> 8) & 0xFF;
-      out[3] = (decompLen >> 16) & 0xFF;
-
-      let src = 0;
-      let dst = 4;
-      while (src < decompLen) {
-        out[dst++] = 0x00;
-        for (let i = 0; i < 8 && src < decompLen; i++) {
-          out[dst++] = rawBytes[src++];
-        }
-      }
-      return out;
-    }
-
-    function findFreeSpaceInRom(neededBytes, alignment = 4) {
-      if (!state.romBytes) return null;
-      let start = Math.max(0x080000, state.cursorOffset || 0x080000);
-      start = Math.ceil(start / alignment) * alignment;
-
-      if (start + neededBytes > state.romBytes.length) {
-        const newSize = Math.max(state.romBytes.length + 0x40000, start + neededBytes + 0x10000);
-        const expanded = new Uint8Array(newSize);
-        expanded.fill(0xFF);
-        expanded.set(state.romBytes);
-        state.romBytes = expanded;
-        state.romView = new DataView(expanded.buffer);
-      }
-
-      state.cursorOffset = start + neededBytes;
-      return start;
-    }
-
-    function writeCompressedAssetToTable(rawBytes, tableOffset, slotIdx, stride = 8, isPal = false) {
-      if (!rawBytes || tableOffset == null || !state.romBytes || !state.romView) return;
-      const entryOff = tableOffset + slotIdx * stride;
-      if (entryOff + 4 > state.romBytes.length) return;
-      const compressed = compressLz77Gba(rawBytes);
-      const freeOff = findFreeSpaceInRom(compressed.length, 4);
-      if (freeOff == null) return;
-      state.romBytes.set(compressed, freeOff);
-      state.romView.setUint32(entryOff, 0x08000000 + freeOff, true);
-      if (!isPal && entryOff + 8 <= state.romBytes.length) {
-        state.romView.setUint32(entryOff + 4, 0x08000000 + slotIdx, true);
-      }
-    }
-
-    function markRomModified(msg) {
-      state.hasUnsavedChanges = true;
-      els.exportRomBtn.classList.remove('hidden');
-      if (msg) els.statusText.textContent = msg;
-    }
-
-    function extract64x64FromSheet(img, sx, sy, sw, sh) {
-      const offCanvas = document.createElement('canvas');
-      offCanvas.width = 64;
-      offCanvas.height = 64;
-      const octx = offCanvas.getContext('2d');
-      octx.imageSmoothingEnabled = false;
-      octx.clearRect(0, 0, 64, 64);
-      octx.drawImage(img, sx, sy, sw, sh, 0, 0, 64, 64);
-
-      const imgData = octx.getImageData(0, 0, 64, 64).data;
-      let hasAnyAlpha = false;
-      for (let i = 3; i < imgData.length; i += 4) {
-        if (imgData[i] < 250) {
-          hasAnyAlpha = true;
-          break;
-        }
-      }
-
-      const bgR = imgData[0];
-      const bgG = imgData[1];
-      const bgB = imgData[2];
-
-      const palette = [[0, 0, 0]];
-      const colorMap = new Map();
-      const pixelIndices = new Uint8Array(64 * 64);
-
-      function quantizeColor(r, g, b) {
-        const r5 = Math.round((r * 31) / 255);
-        const g5 = Math.round((g * 31) / 255);
-        const b5 = Math.round((b * 31) / 255);
-        return [Math.round((r5 * 255) / 31), Math.round((g5 * 255) / 31), Math.round((b5 * 255) / 31)];
-      }
-
-      for (let p = 0; p < 64 * 64; p++) {
-        const r = imgData[p * 4];
-        const g = imgData[p * 4 + 1];
-        const b = imgData[p * 4 + 2];
-        const a = imgData[p * 4 + 3];
-
-        const isTransparent = hasAnyAlpha
-          ? a < 128
-          : (r === bgR && g === bgG && b === bgB);
-
-        if (isTransparent) {
-          pixelIndices[p] = 0;
-          continue;
-        }
-
-        const [qr, qg, qb] = quantizeColor(r, g, b);
-        const key = (qr << 16) | (qg << 8) | qb;
-        if (colorMap.has(key)) {
-          pixelIndices[p] = colorMap.get(key);
-        } else if (palette.length < 16) {
-          const idx = palette.length;
-          palette.push([qr, qg, qb]);
-          colorMap.set(key, idx);
-          pixelIndices[p] = idx;
-        } else {
-          let bestIdx = 1;
-          let bestDist = Infinity;
-          for (let c = 1; c < palette.length; c++) {
-            const dr = qr - palette[c][0];
-            const dg = qg - palette[c][1];
-            const db = qb - palette[c][2];
-            const d = dr * dr + dg * dg + db * db;
-            if (d < bestDist) {
-              bestDist = d;
-              bestIdx = c;
-            }
-          }
-          pixelIndices[p] = bestIdx;
-        }
-      }
-
-      const rawTiles = new Uint8Array(2048);
-      for (let ty = 0; ty < 8; ty++) {
-        for (let tx = 0; tx < 8; tx++) {
-          const tileOff = (ty * 8 + tx) * 32;
-          for (let row = 0; row < 8; row++) {
-            for (let col = 0; col < 4; col++) {
-              const x0 = tx * 8 + col * 2;
-              const x1 = x0 + 1;
-              const y = ty * 8 + row;
-              const c0 = pixelIndices[y * 64 + x0] & 0x0F;
-              const c1 = pixelIndices[y * 64 + x1] & 0x0F;
-              rawTiles[tileOff + row * 4 + col] = c0 | (c1 << 4);
-            }
-          }
-        }
-      }
-
-      const rawPal = new Uint8Array(32);
-      const palView = new DataView(rawPal.buffer);
-      for (let c = 0; c < 16; c++) {
-        const [r, g, b] = palette[c] || [0, 0, 0];
-        const bgr = (Math.round((r * 31) / 255) & 0x1F) |
-          ((Math.round((g * 31) / 255) & 0x1F) << 5) |
-          ((Math.round((b * 31) / 255) & 0x1F) << 10);
-        palView.setUint16(c * 2, bgr, true);
-      }
-
-      return { rawTiles, rawPal };
-    }
-
-    // Encodes an image region into 4bpp tiles using a provided 16-color palette (palette[0] = transparent)
-    function encodeTilesWithPalette(img, sx, sy, sw, sh, palette, hasAnyAlpha, bgR, bgG, bgB) {
-      const offCanvas = document.createElement('canvas');
-      offCanvas.width = 64;
-      offCanvas.height = 64;
-      const octx = offCanvas.getContext('2d');
-      octx.imageSmoothingEnabled = false;
-      octx.clearRect(0, 0, 64, 64);
-      octx.drawImage(img, sx, sy, sw, sh, 0, 0, 64, 64);
-
-      const imgData = octx.getImageData(0, 0, 64, 64).data;
-      const pixelIndices = new Uint8Array(64 * 64);
-
-      function quantizeColor(r, g, b) {
-        const r5 = Math.round((r * 31) / 255);
-        const g5 = Math.round((g * 31) / 255);
-        const b5 = Math.round((b * 31) / 255);
-        return [Math.round((r5 * 255) / 31), Math.round((g5 * 255) / 31), Math.round((b5 * 255) / 31)];
-      }
-
-      for (let p = 0; p < 64 * 64; p++) {
-        const r = imgData[p * 4];
-        const g = imgData[p * 4 + 1];
-        const b = imgData[p * 4 + 2];
-        const a = imgData[p * 4 + 3];
-
-        const isTransparent = hasAnyAlpha
-          ? a < 128
-          : (r === bgR && g === bgG && b === bgB);
-
-        if (isTransparent) {
-          pixelIndices[p] = 0;
-          continue;
-        }
-
-        const [qr, qg, qb] = quantizeColor(r, g, b);
-        let bestIdx = 1;
-        let bestDist = Infinity;
-        for (let c = 1; c < palette.length; c++) {
-          const dr = qr - palette[c][0];
-          const dg = qg - palette[c][1];
-          const db = qb - palette[c][2];
-          const d = dr * dr + dg * dg + db * db;
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = c;
-          }
-        }
-        pixelIndices[p] = bestIdx;
-      }
-
-      const rawTiles = new Uint8Array(2048);
-      for (let ty = 0; ty < 8; ty++) {
-        for (let tx = 0; tx < 8; tx++) {
-          const tileOff = (ty * 8 + tx) * 32;
-          for (let row = 0; row < 8; row++) {
-            for (let col = 0; col < 4; col++) {
-              const x0 = tx * 8 + col * 2;
-              const x1 = x0 + 1;
-              const y = ty * 8 + row;
-              const c0 = pixelIndices[y * 64 + x0] & 0x0F;
-              const c1 = pixelIndices[y * 64 + x1] & 0x0F;
-              rawTiles[tileOff + row * 4 + col] = c0 | (c1 << 4);
-            }
-          }
-        }
-      }
-      return rawTiles;
-    }
-
-    function importSpriteSheetOrPng(file, index) {
-      if (!file || !state.romBytes || !state.romView) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const is256x64Sheet = img.width >= 200 && img.height >= 48 && Math.abs((img.width / img.height) - 4) < 0.8;
-          if (is256x64Sheet) {
-            const qW = img.width / 4;
-            const qH = img.height;
-
-            // Sample alpha/background from the front normal sprite so all sprites share the normal palette
-            const sampleCanvas = document.createElement('canvas');
-            sampleCanvas.width = 64;
-            sampleCanvas.height = 64;
-            const sctx = sampleCanvas.getContext('2d');
-            sctx.imageSmoothingEnabled = false;
-            sctx.drawImage(img, 0, 0, qW, qH, 0, 0, 64, 64);
-            const sData = sctx.getImageData(0, 0, 64, 64).data;
-            let hasAnyAlpha = false;
-            for (let i = 3; i < sData.length; i += 4) {
-              if (sData[i] < 250) {
-                hasAnyAlpha = true;
-                break;
-              }
-            }
-            const bgR = sData[0];
-            const bgG = sData[1];
-            const bgB = sData[2];
-
-            const frontNorm = extract64x64FromSheet(img, 0, 0, qW, qH);
-            const normalPalette = [];
-            const palView = new DataView(frontNorm.rawPal.buffer);
-            for (let c = 0; c < 16; c++) {
-              const bgr = palView.getUint16(c * 2, true);
-              normalPalette.push([
-                Math.round(((bgr & 0x1F) * 255) / 31),
-                Math.round((((bgr >> 5) & 0x1F) * 255) / 31),
-                Math.round((((bgr >> 10) & 0x1F) * 255) / 31)
-              ]);
-            }
-
-            const frontShiny = extract64x64FromSheet(img, qW, 0, qW, qH);
-            const backNormTiles = encodeTilesWithPalette(img, qW * 2, 0, qW, qH, normalPalette, hasAnyAlpha, bgR, bgG, bgB);
-            const backShinyTiles = encodeTilesWithPalette(img, qW * 3, 0, qW, qH, normalPalette, hasAnyAlpha, bgR, bgG, bgB);
-
-            writeCompressedAssetToTable(frontNorm.rawTiles, state.frontSpritesOffset, index, 8, false);
-            writeCompressedAssetToTable(backNormTiles, state.backSpritesOffset, index, 8, false);
-            writeCompressedAssetToTable(frontNorm.rawPal, state.normalPalOffset, index, 8, true);
-            writeCompressedAssetToTable(frontShiny.rawPal, state.shinyPalOffset, index, 8, true);
-
-            if (state.backNormalPalOffset == null) {
-              const tableBytes = Math.max(0x2000, (index + 16) * 8);
-              state.backNormalPalOffset = findFreeSpaceInRom(tableBytes, 4);
-              if (state.backNormalPalOffset != null && state.normalPalOffset != null) {
-                const copyLen = Math.min(tableBytes, state.romBytes.length - state.normalPalOffset);
-                if (copyLen > 0) {
-                  state.romBytes.set(
-                    state.romBytes.subarray(state.normalPalOffset, state.normalPalOffset + copyLen),
-                    state.backNormalPalOffset
-                  );
-                }
-              }
-            }
-            if (state.backNormalPalOffset != null) {
-              writeCompressedAssetToTable(frontNorm.rawPal, state.backNormalPalOffset, index, 8, true);
-            }
-            void backShinyTiles;
-          } else {
-            const single = extract64x64FromSheet(img, 0, 0, img.width, img.height);
-            writeCompressedAssetToTable(single.rawTiles, state.frontSpritesOffset, index, 8, false);
-            writeCompressedAssetToTable(single.rawPal, state.normalPalOffset, index, 8, true);
-          }
-
-          drawAllSpeciesSprites(index);
-          markRomModified(`Imported sprite asset for #${formatListNumber(index)}`);
-          els.editSaveHint.textContent = 'Sprites & palettes written to ROM!';
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function populateModalEditSelects() {
-      const typeOpts = Object.entries(GEN3_TYPES)
-        .filter(([k]) => Number(k) !== 0x09)
-        .map(([k, v]) => `<option value="${k}" class="bg-slate-900">${v.name}</option>`)
-        .join('');
-      els.editType1.innerHTML = typeOpts;
-      els.editType2.innerHTML = typeOpts;
-      els.miType.innerHTML = Object.entries(GEN3_TYPES)
-        .map(([k, v]) => `<option value="${k}" class="bg-slate-900">${v.name}</option>`)
-        .join('');
-
-      const abOpts = [];
-      for (let i = 0; i <= 78; i++) {
-        const label = i === 0 ? 'None' : `${i}: ${getAbilityName(i)}`;
-        abOpts.push(`<option value="${i}" class="bg-slate-900">${label}</option>`);
-      }
-      els.editAbility1.innerHTML = abOpts.join('');
-      els.editAbility2.innerHTML = abOpts.join('');
-
-      const egOpts = Object.entries(GEN3_EGG_GROUPS)
-        .map(([k, v]) => `<option value="${k}" class="bg-slate-900">${v}</option>`)
-        .join('');
-      els.editEggGroup1.innerHTML = egOpts;
-      els.editEggGroup2.innerHTML = egOpts;
-    }
-
-    function toggleEditMode(forceState) {
-      state.editMode = typeof forceState === 'boolean' ? forceState : !state.editMode;
-      els.editModeBtn.textContent = state.editMode ? '✎ Edit: ON' : '✎ Edit: OFF';
-      els.editModeBtn.className = state.editMode
-        ? 'rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-2 shadow transition cursor-pointer'
-        : 'rounded-xl bg-black/30 hover:bg-black/45 text-white text-xs font-bold px-3 py-2 border border-white/20 transition cursor-pointer';
-
-      if (state.selectedIndex != null) {
-        openSpeciesModal(state.selectedIndex);
-      }
-    }
-
-    function applySpeciesEdits() {
-      const idx = state.selectedIndex;
-      const entry = state.entries.find(e => e.index === idx);
-      if (!entry || !state.romBytes || !state.romView) return;
-
-      const newName = els.editNameInput.value.trim().toUpperCase() || entry.name;
-      if (state.namesOffset != null) {
-        state.romBytes.set(encodeGen3String(newName, 11), state.namesOffset + idx * 11);
-      }
-      entry.name = newName;
-
-      if (entry.stats && state.statsOffset != null) {
-        const base = state.statsOffset + idx * 28;
-        const clampByte = (val, fallback) => {
-          const n = Number(val);
-          if (!Number.isFinite(n)) return fallback;
-          return Math.max(0, Math.min(255, Math.round(n)));
-        };
-
-        state.romBytes[base + 0x00] = clampByte(document.getElementById('editStat_hp')?.value, entry.stats.hp);
-        state.romBytes[base + 0x01] = clampByte(document.getElementById('editStat_atk')?.value, entry.stats.atk);
-        state.romBytes[base + 0x02] = clampByte(document.getElementById('editStat_def')?.value, entry.stats.def);
-        state.romBytes[base + 0x03] = clampByte(document.getElementById('editStat_spe')?.value, entry.stats.spe);
-        state.romBytes[base + 0x04] = clampByte(document.getElementById('editStat_spa')?.value, entry.stats.spa);
-        state.romBytes[base + 0x05] = clampByte(document.getElementById('editStat_spd')?.value, entry.stats.spd);
-        state.romBytes[base + 0x06] = clampByte(els.editType1.value, entry.stats.type1);
-        state.romBytes[base + 0x07] = clampByte(els.editType2.value, entry.stats.type2);
-        state.romBytes[base + 0x08] = clampByte(els.editCatchRate.value, entry.stats.catchRate);
-        state.romBytes[base + 0x09] = clampByte(els.editBaseExp.value, entry.stats.baseExp);
-        state.romBytes[base + 0x11] = clampByte(els.editHatch.value, entry.stats.eggCycles);
-        state.romBytes[base + 0x12] = clampByte(els.editFriendship.value, entry.stats.baseFriendship);
-        state.romBytes[base + 0x14] = clampByte(els.editEggGroup1.value, entry.stats.eggGroup1);
-        state.romBytes[base + 0x15] = clampByte(els.editEggGroup2.value, entry.stats.eggGroup2);
-        state.romBytes[base + 0x16] = clampByte(els.editAbility1.value, entry.stats.ability1);
-        state.romBytes[base + 0x17] = clampByte(els.editAbility2.value, entry.stats.ability2);
-
-        entry.stats = readSpeciesStruct(idx);
-      }
-
-      if (state.evolutionsOffset != null) {
-        saveSpeciesEvolutions(idx);
-      }
-
-      if (state.levelUpLearnsetsOffset != null) {
-        const ptrOff = state.levelUpLearnsetsOffset + idx * 4;
-        const moveRows = [...els.movesContainer.querySelectorAll('.move-edit-row')];
-        const wasAllLevelZero = Boolean(entry.allLevelZeroMoves);
-        const encoded = [];
-
-        for (const row of moveRows) {
-          const level = Math.max(0, Math.min(511, Number(row.querySelector('.move-lv').value) || 0));
-          const moveId = Math.max(1, Math.min(511, Number(row.querySelector('.move-id').value) || 1));
-          if (wasAllLevelZero) {
-            // Restore level-0 paired format: move at level 0, followed by level stored in move ID slot at level 0
-            encoded.push(moveId & 0x01FF);
-            encoded.push(level & 0x01FF);
-          } else {
-            const clampedLv = Math.max(0, Math.min(100, level));
-            encoded.push(((clampedLv & 0x7F) << 9) | (moveId & 0x01FF));
-          }
-        }
-
-        const newLearnsetBytes = new Uint8Array((encoded.length + 1) * 2);
-        const lv = new DataView(newLearnsetBytes.buffer);
-        encoded.forEach((val, mIdx) => {
-          lv.setUint16(mIdx * 2, val & 0xFFFF, true);
-        });
-        lv.setUint16(encoded.length * 2, 0xFFFF, true);
-        const freeOff = findFreeSpaceInRom(newLearnsetBytes.length, 4);
-        if (freeOff != null && ptrOff + 4 <= state.romBytes.length) {
-          state.romBytes.set(newLearnsetBytes, freeOff);
-          state.romView.setUint32(ptrOff, 0x08000000 + freeOff, true);
-        }
-        const parsedMoves = readSpeciesLevelUpMoves(idx);
-        entry.moves = parsedMoves.moves;
-        entry.allLevelZeroMoves = parsedMoves.allLevelZero;
-      }
-
-      markRomModified(`Saved changes to #${formatListNumber(idx)} ${entry.name}`);
-      els.editSaveHint.textContent = '✓ Saved to ROM buffer!';
-      renderPokemonList();
-      openSpeciesModal(idx);
-    }
-
-    function exportModifiedRom() {
-      if (!state.romBytes) return;
-      const blob = new Blob([state.romBytes], { type: 'application/octet-stream' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const baseName = (state.romName || 'modified_pokemon').replace(/\.gba$/i, '');
-      a.href = url;
-      a.download = `${baseName}_edited.gba`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      els.statusText.textContent = `Downloaded ${a.download}`;
-    }
-
-    function bytesToBase64(bytes) {
-      if (!bytes || !bytes.length) return '';
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    function base64ToBytes(b64) {
-      if (!b64) return null;
-      const bin = atob(b64);
-      const out = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
-    }
-
-    function buildPokemonPackage(entry) {
-      const idx = entry.index;
-      const frontTiles = getSpriteTiles(idx, false);
-      const backTiles = getSpriteTiles(idx, true);
-      const normPalBytes = (() => {
-        if (state.normalPalOffset == null || !state.romView) return null;
-        const p = gbaPtrToOffset(state.romView.getUint32(state.normalPalOffset + idx * 8, true), state.romBytes.length);
-        return p != null ? (decompressLz77Gba(p) || state.romBytes.subarray(p, p + 32)) : null;
-      })();
-      const shinyPalBytes = (() => {
-        if (state.shinyPalOffset == null || !state.romView) return null;
-        const p = gbaPtrToOffset(state.romView.getUint32(state.shinyPalOffset + idx * 8, true), state.romBytes.length);
-        return p != null ? (decompressLz77Gba(p) || state.romBytes.subarray(p, p + 32)) : null;
-      })();
-
-      return {
-        format: 'gen3-pokedex-mon-v1',
-        exportedAt: new Date().toISOString(),
-        author: state.romName || 'ROM Trainer',
-        index: entry.index,
-        name: entry.name,
-        stats: entry.stats,
-        evolutions: entry.evolutions,
-        pokedex: entry.pokedex,
-        moves: entry.moves,
-        assets: {
-          frontTilesB64: bytesToBase64(frontTiles),
-          backTilesB64: bytesToBase64(backTiles),
-          normalPalB64: bytesToBase64(normPalBytes),
-          shinyPalB64: bytesToBase64(shinyPalBytes)
-        }
-      };
-    }
-
-    function downloadCurrentPokemonJson() {
-      const entry = state.entries.find(e => e.index === state.selectedIndex);
-      if (!entry) return;
-      const pkg = buildPokemonPackage(entry);
-      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_info.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      els.statusText.textContent = `Downloaded ${a.download}`;
-    }
-
-    function publishCurrentPokemonToHub() {
-      const entry = state.entries.find(e => e.index === state.selectedIndex);
-      if (!entry) return;
-      const pkg = buildPokemonPackage(entry);
-      pkg.id = `${entry.name}_${Date.now()}`;
-      state.hubPackages.unshift(pkg);
-      els.statusText.textContent = `Published ${entry.name} to Pokémon Info Hub`;
-      openHubModal();
-    }
-
-    function importPackageIntoSlot(pkg, targetIndex) {
-      if (!pkg || !state.romBytes || !state.romView) return;
-      const entry = state.entries.find(e => e.index === targetIndex);
-      if (!entry) return;
-
-      const name = String(pkg.name || entry.name).toUpperCase().slice(0, 10);
-      if (state.namesOffset != null) {
-        state.romBytes.set(encodeGen3String(name, 11), state.namesOffset + targetIndex * 11);
-      }
-      entry.name = name;
-
-      if (pkg.stats && state.statsOffset != null) {
-        const s = pkg.stats;
-        const base = state.statsOffset + targetIndex * 28;
-        state.romBytes[base + 0x00] = s.hp ?? 50;
-        state.romBytes[base + 0x01] = s.atk ?? 50;
-        state.romBytes[base + 0x02] = s.def ?? 50;
-        state.romBytes[base + 0x03] = s.spe ?? 50;
-        state.romBytes[base + 0x04] = s.spa ?? 50;
-        state.romBytes[base + 0x05] = s.spd ?? 50;
-        state.romBytes[base + 0x06] = s.type1 ?? 0;
-        state.romBytes[base + 0x07] = s.type2 ?? 0;
-        state.romBytes[base + 0x08] = s.catchRate ?? 45;
-        state.romBytes[base + 0x09] = s.baseExp ?? 64;
-        state.romBytes[base + 0x11] = s.eggCycles ?? 20;
-        state.romBytes[base + 0x12] = s.baseFriendship ?? 70;
-        state.romBytes[base + 0x14] = s.eggGroup1 ?? 1;
-        state.romBytes[base + 0x15] = s.eggGroup2 ?? 1;
-        state.romBytes[base + 0x16] = s.ability1 ?? 0;
-        state.romBytes[base + 0x17] = s.ability2 ?? 0;
-        entry.stats = readSpeciesStruct(targetIndex);
-      }
-
-      if (pkg.assets) {
-        const ft = base64ToBytes(pkg.assets.frontTilesB64);
-        const bt = base64ToBytes(pkg.assets.backTilesB64);
-        const np = base64ToBytes(pkg.assets.normalPalB64);
-        const sp = base64ToBytes(pkg.assets.shinyPalB64);
-        if (ft) writeCompressedAssetToTable(ft, state.frontSpritesOffset, targetIndex, 8, false);
-        if (bt) writeCompressedAssetToTable(bt, state.backSpritesOffset, targetIndex, 8, false);
-        if (np) writeCompressedAssetToTable(np, state.normalPalOffset, targetIndex, 8, true);
-        if (sp) writeCompressedAssetToTable(sp, state.shinyPalOffset, targetIndex, 8, true);
-      }
-
-      markRomModified(`Imported ${entry.name} into slot #${formatListNumber(targetIndex)}`);
-      renderPokemonList();
-      closeHubModal();
-      openSpeciesModal(targetIndex);
-    }
-
-    function openHubModal() {
-      els.hubTargetSlotSelect.innerHTML = state.entries
-        .map(e => `<option value="${e.index}" class="bg-slate-900">Import to #${formatListNumber(e.index)} (${e.name})</option>`)
-        .join('');
-      if (state.selectedIndex != null) {
-        els.hubTargetSlotSelect.value = String(state.selectedIndex);
-      }
-      renderHubList();
-      els.hubModal.classList.remove('hidden');
-      els.hubModal.classList.add('flex');
-    }
-
-    function closeHubModal() {
-      els.hubModal.classList.add('hidden');
-      els.hubModal.classList.remove('flex');
-    }
-
-    function renderHubList() {
-      const q = els.hubSearchInput.value.trim().toLowerCase();
-      const filtered = state.hubPackages.filter(pkg => {
-        if (!q) return true;
-        const t1 = GEN3_TYPES[pkg.stats?.type1]?.name?.toLowerCase() || '';
-        const t2 = GEN3_TYPES[pkg.stats?.type2]?.name?.toLowerCase() || '';
-        const moveMatch = (pkg.moves || []).some(m => (m.name || '').toLowerCase().includes(q));
-        return (
-          (pkg.name || '').toLowerCase().includes(q) ||
-          (pkg.author || '').toLowerCase().includes(q) ||
-          t1.includes(q) ||
-          t2.includes(q) ||
-          moveMatch
-        );
-      });
-
-      if (filtered.length === 0) {
-        els.hubListContainer.innerHTML = `
-          <div class="text-center py-10 text-xs opacity-70">
-            No Pokémon packages match your search. Publish one from a Pokémon popup or upload a .json file!
-          </div>
-        `;
-        return;
-      }
-
-      els.hubListContainer.innerHTML = filtered.map((pkg, idx) => {
-        const t1 = GEN3_TYPES[pkg.stats?.type1]?.name || 'Normal';
-        const t2 = GEN3_TYPES[pkg.stats?.type2]?.name || t1;
-        const moveCount = (pkg.moves || []).length;
-        return `
-          <div class="crt-panel rounded-2xl p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-extrabold text-sm text-white">${pkg.name}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10">${t1 === t2 ? t1 : `${t1}/${t2}`}</span>
-                <span class="mono text-[10px] opacity-65">BST ${pkg.stats?.bst ?? '?'}</span>
-              </div>
-              <div class="text-[11px] opacity-70 mt-0.5 truncate">
-                By ${pkg.author || 'Trainer'} • ${moveCount} level-up moves • ${(pkg.evolutions || []).length} evos
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-hub-download="${idx}" class="rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold px-2.5 py-1.5 cursor-pointer">
-                ⬇ JSON
-              </button>
-              <button type="button" data-hub-import="${idx}" class="rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[11px] font-extrabold px-3 py-1.5 cursor-pointer">
-                Import
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function populateTypeFilter() {
-      const current = els.typeFilter.value;
-      els.typeFilter.innerHTML = '<option value="all" class="bg-slate-900">All Types</option>';
-      Object.entries(GEN3_TYPES).forEach(([idStr, info]) => {
-        if (Number(idStr) === 0x09) return;
-        const opt = document.createElement('option');
-        opt.value = idStr;
-        opt.textContent = info.name;
-        opt.className = 'bg-slate-900';
-        els.typeFilter.appendChild(opt);
-      });
-      if ([...els.typeFilter.options].some(o => o.value === current)) {
-        els.typeFilter.value = current;
-      }
-    }
-
-    // Populates the Evolution Method, Ability, and Egg Group filter dropdowns
-    function populateExtraFilters() {
-      const curEvo = els.evoMethodFilter.value;
-      els.evoMethodFilter.innerHTML = '<option value="all" class="bg-slate-900">Evo Method: Any</option>';
-      Object.entries(EVO_METHOD_NAMES)
-        .filter(([k]) => Number(k) !== 254 || state.hasMegaPatch)
-        .forEach(([k, label]) => {
-          const opt = document.createElement('option');
-          opt.value = k;
-          opt.textContent = `Evo: ${label}`;
-          opt.className = 'bg-slate-900';
-          els.evoMethodFilter.appendChild(opt);
-        });
-      if ([...els.evoMethodFilter.options].some(o => o.value === curEvo)) {
-        els.evoMethodFilter.value = curEvo;
-      }
-
-      const curAb = els.abilityFilter.value;
-      els.abilityFilter.innerHTML = '<option value="all" class="bg-slate-900">Ability: Any</option>';
-      for (let i = 1; i <= 78; i++) {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = `Ability: ${getAbilityName(i)}`;
-        opt.className = 'bg-slate-900';
-        els.abilityFilter.appendChild(opt);
-      }
-      if ([...els.abilityFilter.options].some(o => o.value === curAb)) {
-        els.abilityFilter.value = curAb;
-      }
-
-      const curEg = els.eggGroupFilter.value;
-      els.eggGroupFilter.innerHTML = '<option value="all" class="bg-slate-900">Egg Group: Any</option>';
-      Object.entries(GEN3_EGG_GROUPS).forEach(([k, label]) => {
-        const opt = document.createElement('option');
-        opt.value = k;
-        opt.textContent = `Egg: ${label}`;
-        opt.className = 'bg-slate-900';
-        els.eggGroupFilter.appendChild(opt);
-      });
-      if ([...els.eggGroupFilter.options].some(o => o.value === curEg)) {
-        els.eggGroupFilter.value = curEg;
-      }
-    }
-
-    function loadRomBuffer(arrayBuffer, fileName) {
-      try {
-        const bytes = new Uint8Array(arrayBuffer);
-        if (bytes.length < 0x200) {
-          els.statusText.textContent = 'File is too small to be a valid GBA ROM.';
-          return;
-        }
-
-        state.romBytes = bytes;
-        state.romView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-        state.romName = fileName;
-        state.demoSpriteUrlsByIndex = {};
-        state.cursorOffset = Math.max(0x080000, bytes.length);
-
-        state.namesOffset = readPointerAt(0x000144);
-        state.statsOffset = readPointerAt(0x0001BC);
-        const frontPtrTable = readPointerAt(0x000128);
-        const backPtrTable = readPointerAt(0x00012C);
-        const normalPalPtrTable = readPointerAt(0x000130);
-        const shinyPalPtrTable = readPointerAt(0x000134);
-        state.frontSpritesOffset = frontPtrTable != null ? frontPtrTable : findLz77PointerTable(null, 2048, 10);
-        state.backSpritesOffset = backPtrTable != null ? backPtrTable : findLz77PointerTable(null, 2048, 10);
-        state.normalPalOffset = normalPalPtrTable != null ? normalPalPtrTable : findLz77PointerTable(null, 32, 10);
-        state.shinyPalOffset = shinyPalPtrTable != null ? shinyPalPtrTable : findLz77PointerTable(null, 32, 10);
-        state.backNormalPalOffset = null;
-        state.abilitiesOffset = readPointerAt(0x0001C0);
-        state.itemsOffset = readPointerAt(0x0001C8);
-        state.itemCount = state.itemsOffset != null
-          ? Math.max(1, Math.min(1024, Math.floor((bytes.length - state.itemsOffset) / 44)))
-          : 377;
-        state.moveNamesOffset = readPointerAt(0x000148);
-        state.moveTableOffset = readPointerAt(0x0001CC);
-        state.pokedexEntriesOffset = readPointerAt(0x088E34);
-        state.levelUpLearnsetsOffset = readPointerAt(0x043DC8);
-
-        if (0x042F6C + 4 <= bytes.length) {
-          const maybePtr = state.romView.getUint32(0x042F6C, true);
-          const resolvedPtr = gbaPtrToOffset(maybePtr, bytes.length);
-          state.evolutionsOffset = resolvedPtr != null ? resolvedPtr : 0x042F6C;
-        } else {
-          state.evolutionsOffset = null;
-        }
-
-        state.hasMegaPatch = detectMegaPatchInRom();
-
-        if (0x04323C + 4 <= bytes.length) {
-          const maybeDexPtr = state.romView.getUint32(0x04323C, true);
-          const resolvedDexPtr = gbaPtrToOffset(maybeDexPtr, bytes.length);
-          state.dexNumbersOffset = resolvedDexPtr != null ? resolvedDexPtr : 0x04323C;
-        } else {
-          state.dexNumbersOffset = null;
-        }
-
-        if (state.namesOffset == null) {
-          els.statusText.textContent = 'Could not resolve Pokémon names pointer at 0x000144.';
-          return;
-        }
-
-        const maxByNames = Math.floor((bytes.length - state.namesOffset) / 11);
-        const maxEntries = Math.max(1, Math.min(1024, maxByNames));
-        els.countSlider.max = String(maxEntries);
-        if (Number(els.countSlider.value) > maxEntries) {
-          els.countSlider.value = String(maxEntries);
-        }
-        els.countValue.textContent = els.countSlider.value;
-
-        const parsed = [];
-        for (let idx = 0; idx < maxEntries; idx++) {
-          const rawName = decodeGen3String(state.namesOffset + idx * 11, 10);
-          const name = rawName || `SPECIES #${formatListNumber(idx)}`;
-          const stats = readSpeciesStruct(idx);
-          const evolutions = readSpeciesEvolutions(idx);
-          const dexNum = readPokedexNumberForSlot(idx);
-          const pokedex = readPokedexEntry(dexNum);
-          const { moves, allLevelZero } = readSpeciesLevelUpMoves(idx);
-          parsed.push({ index: idx, name, stats, evolutions, dexNum, pokedex, moves, allLevelZeroMoves: allLevelZero });
-        }
-
-        state.entries = parsed;
-        if (state.hubPackages.length === 0) {
-          state.hubPackages = parsed.slice(0, Math.min(6, parsed.length)).map(p => ({
-            ...buildPokemonPackage(p),
-            id: `seed_${p.index}`
-          }));
-        }
-
-        state.hasUnsavedChanges = false;
-        els.exportRomBtn.classList.add('hidden');
-        els.romBadge.textContent = fileName;
-        els.statusText.textContent = `Loaded ${fileName} • ${maxEntries} species indexed`;
-        populateTypeFilter();
-        populateExtraFilters();
-        populateModalEditSelects();
-        renderPokemonList();
-      } catch (err) {
-        console.error(err);
-        els.statusText.textContent = `Error reading ROM: ${err.message}`;
-      }
-    }
-
-    function renderTypeBadge(typeId) {
-      const info = GEN3_TYPES[typeId] || { name: `Type ${typeId}`, bg: '#475569', fg: '#FFFFFF' };
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide shadow-sm" style="background:${info.bg};color:${info.fg};">${info.name}</span>`;
-    }
-
-    function renderPokemonList() {
-      const limit = Number(els.countSlider.value) || 15;
-      els.countValue.textContent = String(limit);
-
-      const query = els.searchInput.value.trim().toLowerCase();
-      els.clearSearchBtn.classList.toggle('hidden', query.length === 0);
-
-      const typeFilter = els.typeFilter.value;
-      const evoFilter = els.evoFilter.value;
-      const evoMethodFilter = els.evoMethodFilter.value;
-      const abilityFilter = els.abilityFilter.value;
-      const eggGroupFilter = els.eggGroupFilter.value;
-      const bstMin = els.bstMinInput.value !== '' ? Number(els.bstMinInput.value) : null;
-      const bstMax = els.bstMaxInput.value !== '' ? Number(els.bstMaxInput.value) : null;
-      const moveQuery = els.moveFilterInput.value.trim().toLowerCase();
-      const sortMode = els.sortSelect.value;
-
-      let activeCount = 0;
-      if (typeFilter !== 'all') activeCount++;
-      if (evoFilter !== 'all') activeCount++;
-      if (evoMethodFilter !== 'all') activeCount++;
-      if (abilityFilter !== 'all') activeCount++;
-      if (eggGroupFilter !== 'all') activeCount++;
-      if (bstMin != null && Number.isFinite(bstMin)) activeCount++;
-      if (bstMax != null && Number.isFinite(bstMax)) activeCount++;
-      if (moveQuery) activeCount++;
-
-      if (els.activeFiltersBadge) {
-        els.activeFiltersBadge.textContent = String(activeCount);
-        els.activeFiltersBadge.classList.toggle('hidden', activeCount === 0);
-      }
-
-      let list = state.entries.slice(0, limit);
-
-      if (query) {
-        list = list.filter(item =>
-          item.name.toLowerCase().includes(query) ||
-          String(item.index).includes(query) ||
-          formatListNumber(item.index).includes(query)
-        );
-      }
-
-      if (typeFilter !== 'all') {
-        const targetType = Number(typeFilter);
-        list = list.filter(item =>
-          item.stats && (item.stats.type1 === targetType || item.stats.type2 === targetType)
-        );
-      }
-
-      if (evoFilter === 'can_evolve') {
-        list = list.filter(item => item.evolutions && item.evolutions.length > 0);
-      } else if (evoFilter === 'final') {
-        list = list.filter(item => !item.evolutions || item.evolutions.length === 0);
-      }
-
-      if (evoMethodFilter !== 'all') {
-        const targetMethod = Number(evoMethodFilter);
-        list = list.filter(item =>
-          item.evolutions && item.evolutions.some(ev => Number(ev.method) === targetMethod)
-        );
-      }
-
-      if (abilityFilter !== 'all') {
-        const targetAb = Number(abilityFilter);
-        list = list.filter(item =>
-          item.stats && (item.stats.ability1 === targetAb || item.stats.ability2 === targetAb)
-        );
-      }
-
-      if (eggGroupFilter !== 'all') {
-        const targetEg = Number(eggGroupFilter);
-        list = list.filter(item =>
-          item.stats && (item.stats.eggGroup1 === targetEg || item.stats.eggGroup2 === targetEg)
-        );
-      }
-
-      if (bstMin != null && Number.isFinite(bstMin)) {
-        list = list.filter(item => (item.stats?.bst ?? 0) >= bstMin);
-      }
-
-      if (bstMax != null && Number.isFinite(bstMax)) {
-        list = list.filter(item => (item.stats?.bst ?? 0) <= bstMax);
-      }
-
-      if (moveQuery) {
-        list = list.filter(item =>
-          (item.moves || []).some(m =>
-            (m.name || '').toLowerCase().includes(moveQuery) ||
-            String(m.moveId) === moveQuery
-          )
-        );
-      }
-
-      list = [...list].sort((a, b) => {
-        if (sortMode === 'index_desc') return b.index - a.index;
-        if (sortMode === 'name_asc') return a.name.localeCompare(b.name);
-        if (sortMode === 'bst_desc') return (b.stats?.bst ?? 0) - (a.stats?.bst ?? 0);
-        if (sortMode === 'hp_desc') return (b.stats?.hp ?? 0) - (a.stats?.hp ?? 0);
-        if (sortMode === 'atk_desc') return (b.stats?.atk ?? 0) - (a.stats?.atk ?? 0);
-        if (sortMode === 'spe_desc') return (b.stats?.spe ?? 0) - (a.stats?.spe ?? 0);
-        return a.index - b.index;
-      });
-
-      els.shownCount.textContent = String(list.length);
-
-      if (list.length === 0) {
-        els.pokemonList.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-14 opacity-70">
-            <p class="text-sm font-semibold">No matching Pokémon found</p>
-            <p class="text-xs mt-1">Try adjusting your search, slider count, or filters.</p>
-          </div>
-        `;
-        return;
-      }
-
-      els.pokemonList.innerHTML = list.map(item => {
-        const s = item.stats;
-        const typeHtml = s
-          ? (s.type1 === s.type2
-              ? renderTypeBadge(s.type1)
-              : `${renderTypeBadge(s.type1)}${renderTypeBadge(s.type2)}`)
-          : '';
-
-        return `
-          <button
-            type="button"
-            data-index="${item.index}"
-            class="dex-row w-full text-left crt-panel hover:border-sky-400/70 hover:bg-white/[0.06] active:scale-[0.998] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 transition cursor-pointer"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="mono text-xs font-bold opacity-65 w-10 shrink-0">#${formatListNumber(item.index)}</span>
-              <span class="font-bold text-sm sm:text-base tracking-tight truncate">${item.name}</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${typeHtml}
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function openSpeciesModal(index) {
-      const entry = state.entries.find(e => e.index === index);
-      if (!entry) return;
-
-      const s = entry.stats;
-      const editing = state.editMode;
-
-      els.modalIndex.textContent = `#${formatListNumber(entry.index)}`;
-      els.modalTitle.textContent = entry.name;
-      els.modalTitle.classList.toggle('hidden', editing);
-      els.editNameInput.classList.toggle('hidden', !editing);
-      els.editNameInput.value = entry.name;
-
-      els.importSpriteLabel.classList.toggle('hidden', !editing);
-      els.editSaveBar.classList.toggle('hidden', !editing);
-      els.editSaveHint.textContent = 'Edits write directly to ROM buffer';
-
-      if (s) {
-        els.modalTypes.innerHTML = s.type1 === s.type2
-          ? renderTypeBadge(s.type1)
-          : `${renderTypeBadge(s.type1)} ${renderTypeBadge(s.type2)}`;
-        els.modalTypes.classList.toggle('hidden', editing);
-        els.modalTypeEditors.classList.toggle('hidden', !editing);
-        els.modalTypeEditors.classList.toggle('flex', editing);
-        els.editType1.value = String(s.type1);
-        els.editType2.value = String(s.type2);
-
-        els.modalAbility1.textContent = getAbilityName(s.ability1);
-        els.modalAbility2.textContent = s.ability2 && s.ability2 !== s.ability1
-          ? getAbilityName(s.ability2)
-          : 'None';
-        els.modalAbility1.classList.toggle('hidden', editing);
-        els.modalAbility2.classList.toggle('hidden', editing);
-        els.editAbility1.classList.toggle('hidden', !editing);
-        els.editAbility2.classList.toggle('hidden', !editing);
-        els.editAbility1.value = String(s.ability1);
-        els.editAbility2.value = String(s.ability2);
-
-        const statRows = [
-          { key: 'hp', label: 'HP', val: s.hp, color: '#22c55e' },
-          { key: 'atk', label: 'ATK', val: s.atk, color: '#f97316' },
-          { key: 'def', label: 'DEF', val: s.def, color: '#eab308' },
-          { key: 'spa', label: 'SPA', val: s.spa, color: '#38bdf8' },
-          { key: 'spd', label: 'SPD', val: s.spd, color: '#a855f7' },
-          { key: 'spe', label: 'SPE', val: s.spe, color: '#ec4899' }
-        ];
-
-        els.statBarsContainer.innerHTML = `
-          ${statRows.map(r => {
-            const pct = Math.min(100, Math.round((r.val / 255) * 100));
-            return `
-              <div class="flex items-center gap-2.5 text-xs">
-                <span class="mono font-bold w-9 opacity-75">${r.label}</span>
-                ${editing
-                  ? `<input id="editStat_${r.key}" type="number" min="1" max="255" value="${r.val}" class="edit-stat-input mono font-bold w-14 text-right rounded-lg bg-black/50 border border-white/20 px-1.5 py-0.5 text-white outline-none" />`
-                  : `<span class="mono font-bold w-8 text-right">${r.val}</span>`
-                }
-                <div class="flex-1 h-2.5 rounded-full bg-black/45 overflow-hidden">
-                  <div id="barStat_${r.key}" class="h-full rounded-full transition-all duration-200" style="width:${pct}%;background:${r.color};"></div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-          <div class="pt-2 mt-1 border-t border-white/10 flex items-center justify-between text-xs">
-            <span class="font-bold uppercase tracking-wider opacity-75">Base Stat Total</span>
-            <span id="modalBstValue" class="mono text-sm font-extrabold text-sky-400">${s.bst}</span>
-          </div>
-        `;
-
-        if (editing) {
-          els.statBarsContainer.querySelectorAll('.edit-stat-input').forEach(inp => {
-            inp.addEventListener('input', () => {
-              let sum = 0;
-              statRows.forEach(r => {
-                const el = document.getElementById(`editStat_${r.key}`);
-                const v = Math.max(0, Math.min(255, Number(el?.value) || 0));
-                sum += v;
-                const bar = document.getElementById(`barStat_${r.key}`);
-                if (bar) bar.style.width = `${Math.min(100, Math.round((v / 255) * 100))}%`;
-              });
-              const bstEl = document.getElementById('modalBstValue');
-              if (bstEl) bstEl.textContent = String(sum);
-            });
-          });
-        }
-
-        els.detailCatchRate.textContent = String(s.catchRate);
-        els.detailBaseExp.textContent = String(s.baseExp);
-        els.detailFriendship.textContent = String(s.baseFriendship);
-        els.detailHatch.textContent = `${s.eggCycles} (${((s.eggCycles + 1) * 256).toLocaleString()} steps)`;
-
-        els.detailCatchRate.classList.toggle('hidden', editing);
-        els.editCatchRate.classList.toggle('hidden', !editing);
-        els.editCatchRate.value = String(s.catchRate);
-
-        els.detailBaseExp.classList.toggle('hidden', editing);
-        els.editBaseExp.classList.toggle('hidden', !editing);
-        els.editBaseExp.value = String(s.baseExp);
-
-        els.detailFriendship.classList.toggle('hidden', editing);
-        els.editFriendship.classList.toggle('hidden', !editing);
-        els.editFriendship.value = String(s.baseFriendship);
-
-        els.detailHatch.classList.toggle('hidden', editing);
-        els.editHatch.classList.toggle('hidden', !editing);
-        els.editHatch.value = String(s.eggCycles);
-
-        const eg1 = GEN3_EGG_GROUPS[s.eggGroup1] || `Group ${s.eggGroup1}`;
-        const eg2 = GEN3_EGG_GROUPS[s.eggGroup2] || `Group ${s.eggGroup2}`;
-        els.detailEggGroups.textContent = s.eggGroup1 === s.eggGroup2 ? eg1 : `${eg1} / ${eg2}`;
-        els.detailEggGroups.classList.toggle('hidden', editing);
-        els.editEggGroupsBox.classList.toggle('hidden', !editing);
-        els.editEggGroupsBox.classList.toggle('flex', editing);
-        els.editEggGroup1.value = String(s.eggGroup1);
-        els.editEggGroup2.value = String(s.eggGroup2);
-      }
-
-      const evos = entry.evolutions || [];
-      els.evoCountBadge.textContent = `${evos.length} ${evos.length === 1 ? 'path' : 'paths'}`;
-      els.addEvoBtn.classList.toggle('hidden', !editing || evos.length >= 5);
-
-      if (editing) {
-        renderEditableEvolutions(evos);
-      } else if (evos.length === 0) {
-        els.evolutionsContainer.innerHTML = '<div class="text-xs opacity-65 py-2 text-center">Does not evolve further.</div>';
-      } else {
-        els.evolutionsContainer.innerHTML = evos.map(ev => {
-          const target = state.entries.find(e => e.index === ev.targetSpecies);
-          const targetName = target ? target.name : `Species #${formatListNumber(ev.targetSpecies)}`;
-          return `
-            <button type="button" data-evo-target="${ev.targetSpecies}" class="w-full text-left rounded-xl bg-black/35 hover:bg-white/10 border border-white/10 px-3 py-2 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
-              <div>
-                <div class="font-bold text-sky-300">→ #${formatListNumber(ev.targetSpecies)} ${targetName}</div>
-                <div class="text-[11px] opacity-75 mt-0.5">${ev.condition}</div>
-              </div>
-              <span class="text-[11px] opacity-60">View ↗</span>
+    </header>
+
+    <!-- Inner CRT Monitor -->
+    <section class="crt-screen rounded-2xl p-3 sm:p-4 mt-4">
+      <!-- Top Controls: Search, Count Slider, Filters & Sort -->
+      <div class="space-y-2.5 pb-3 border-b border-white/10">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search name or #..."
+              class="w-full rounded-xl bg-black/35 border border-white/15 focus:border-sky-400 text-sm px-3.5 py-2 text-white placeholder-slate-400 outline-none transition"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded cursor-pointer">
+              ✕
             </button>
-          `;
-        }).join('');
-      }
-
-      const dex = entry.pokedex;
-      els.dexNumberBadge.textContent = `Dex #${String(entry.dexNum ?? 0).padStart(3, '0')}`;
-      if (dex) {
-        els.dexCategoryText.textContent = dex.category || 'POKÉMON';
-        els.dexHeightText.textContent = `${dex.heightMeters} m`;
-        els.dexWeightText.textContent = `${dex.weightKg} kg`;
-        els.dexFlavorText.textContent = dex.description || 'No description text found in ROM.';
-      } else {
-        els.dexCategoryText.textContent = 'POKÉDEX ENTRY';
-        els.dexHeightText.textContent = '—';
-        els.dexWeightText.textContent = '—';
-        els.dexFlavorText.textContent = 'No Pokédex structure available for this species.';
-      }
-
-      const moves = entry.moves || [];
-      els.learnsetNoteBadge.textContent = entry.allLevelZeroMoves
-        ? 'Note: All moves were level 0; levels read from next move ID and saved back in level-0 paired format.'
-        : '';
-      els.movesCountBadge.textContent = `${moves.length} ${moves.length === 1 ? 'move' : 'moves'}`;
-      els.addMoveBtn.classList.toggle('hidden', !editing);
-      if (editing) {
-        renderEditableMoves(moves);
-      } else if (moves.length === 0) {
-        els.movesContainer.innerHTML = '<div class="text-center py-4 opacity-65">No level-up moves found.</div>';
-      } else {
-        els.movesContainer.innerHTML = moves.map(m => `
-          <div class="rounded-xl bg-black/35 border border-white/10 px-3 py-1.5 flex items-center justify-between">
-            <span class="font-bold text-white">${m.name}</span>
-            <span class="mono text-[11px] font-bold text-sky-300">Lv. ${m.level}</span>
           </div>
-        `).join('');
-      }
 
-      setModalPage(state.modalPage);
-      els.speciesModal.classList.remove('hidden');
-      els.speciesModal.classList.add('flex');
-      drawAllSpeciesSprites(index);
-    }
-
-    function renderEditableEvolutions(evos) {
-      if (evos.length === 0) {
-        els.evolutionsContainer.innerHTML = '<div class="text-xs opacity-65 py-2 text-center">No evolution paths. Click "+ Add Path".</div>';
-        return;
-      }
-      const methodOptions = Object.entries(EVO_METHOD_NAMES)
-        .filter(([k]) => Number(k) !== 254 || state.hasMegaPatch)
-        .map(([k, label]) => `<option value="${k}" class="bg-slate-900">${k}: ${label}</option>`)
-        .join('');
-      const speciesOptions = state.entries
-        .map(sp => `<option value="${sp.index}" class="bg-slate-900">#${formatListNumber(sp.index)} ${sp.name}</option>`)
-        .join('');
-
-      const itemMax = Math.min(999, state.itemCount || 377);
-      const itemOptions = Array.from({ length: itemMax }, (_, id) => {
-        const label = id === 0 ? '0: None' : `${id}: ${getItemName(id)}`;
-        return `<option value="${id}" class="bg-slate-900">${label}</option>`;
-      }).join('');
-
-      els.evolutionsContainer.innerHTML = evos.map((ev, rowIdx) => {
-        const usesItem = ITEM_EVO_METHODS.has(Number(ev.method));
-        return `
-          <div class="evo-edit-row rounded-xl bg-black/40 border border-white/15 p-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-            <select class="evo-method rounded bg-black/60 border border-white/20 px-1.5 py-1 text-white font-semibold flex-1 min-w-[115px]" data-val="${ev.method}">${methodOptions}</select>
-            <select class="evo-item-select ${usesItem ? '' : 'hidden'} rounded bg-black/60 border border-amber-400/40 px-1.5 py-1 text-amber-200 font-semibold flex-1 min-w-[130px]" data-val="${ev.param}">${itemOptions}</select>
-            <input type="number" min="0" max="65535" value="${ev.param}" class="evo-param ${usesItem ? 'hidden' : ''} mono w-16 rounded bg-black/60 border border-white/20 px-1.5 py-1 text-white font-bold" />
-            <select class="evo-target rounded bg-black/60 border border-white/20 px-1.5 py-1 text-sky-300 font-bold flex-1 min-w-[120px]" data-val="${ev.targetSpecies}">${speciesOptions}</select>
-            <button type="button" data-remove-evo="${rowIdx}" class="rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-200 px-2 py-1 font-bold cursor-pointer">✕</button>
+          <div class="crt-panel rounded-xl px-3 py-1.5 flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-semibold uppercase tracking-wider opacity-75">Entries</span>
+            <input id="countSlider" type="range" min="1" max="1024" value="15" class="w-24 sm:w-28 accent-sky-400 cursor-pointer" />
+            <span id="countValue" class="mono text-xs font-bold w-9 text-right">15</span>
           </div>
-        `;
-      }).join('');
 
-      els.evolutionsContainer.querySelectorAll('.evo-edit-row').forEach(row => {
-        const mSel = row.querySelector('.evo-method');
-        const iSel = row.querySelector('.evo-item-select');
-        const pInp = row.querySelector('.evo-param');
-        const tSel = row.querySelector('.evo-target');
-        if (mSel) mSel.value = mSel.dataset.val;
-        if (iSel) iSel.value = iSel.dataset.val;
-        if (tSel) tSel.value = tSel.dataset.val;
+          <div class="relative shrink-0">
+            <button id="toggleFiltersBtn" type="button" aria-expanded="false" aria-controls="filtersDropdownMenu" class="w-full sm:w-auto rounded-xl bg-black/35 hover:bg-black/50 border border-white/15 text-xs font-bold px-3 py-2 flex items-center justify-center gap-1.5 text-white transition cursor-pointer">
+              <span>▾ Filters</span>
+              <span id="activeFiltersBadge" class="hidden mono text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-sky-400 text-slate-950">0</span>
+            </button>
 
-        const syncParamControl = () => {
-          const isItemMethod = ITEM_EVO_METHODS.has(Number(mSel.value));
-          if (iSel && pInp) {
-            if (isItemMethod && iSel.classList.contains('hidden')) {
-              iSel.value = pInp.value || '0';
-            } else if (!isItemMethod && pInp.classList.contains('hidden')) {
-              pInp.value = iSel.value || '0';
-            }
-            iSel.classList.toggle('hidden', !isItemMethod);
-            pInp.classList.toggle('hidden', isItemMethod);
-          }
-        };
+            <!-- Collapsible Filter Dropdown Menu -->
+            <div id="filtersDropdownMenu" class="hidden absolute right-0 mt-2 w-72 sm:w-96 z-30 crt-screen rounded-2xl p-3.5 shadow-2xl border border-white/20 space-y-2.5">
+              <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Filter Options</span>
+                <button id="resetFiltersBtn" type="button" class="rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold px-2.5 py-1 transition cursor-pointer">
+                  Reset All
+                </button>
+              </div>
 
-        if (mSel && iSel && pInp) {
-          mSel.addEventListener('change', syncParamControl);
-          iSel.addEventListener('change', () => {
-            pInp.value = iSel.value;
-          });
-          pInp.addEventListener('input', () => {
-            iSel.value = pInp.value;
-          });
-        }
-      });
-    }
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select id="typeFilter" aria-label="Filter by Type" class="rounded-xl bg-black/45 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+                  <option value="all" class="bg-slate-900">All Types</option>
+                </select>
 
-    // Writes edited evolution rows back into the ROM's evolution table
-    function saveSpeciesEvolutions(idx) {
-      if (state.evolutionsOffset != null) {
-        const evoBase = state.evolutionsOffset + idx * 40;
-        const rows = [...els.evolutionsContainer.querySelectorAll('.evo-edit-row')];
-        for (let slot = 0; slot < 5; slot++) {
-          const off = evoBase + slot * 8;
-          if (slot < rows.length) {
-            const method = Math.max(0, Math.min(65535, Number(rows[slot].querySelector('.evo-method').value) || 0));
-            const isItemMethod = ITEM_EVO_METHODS.has(method);
-            const rawParam = isItemMethod
-              ? rows[slot].querySelector('.evo-item-select')?.value
-              : rows[slot].querySelector('.evo-param')?.value;
-            const param = Math.max(0, Math.min(65535, Number(rawParam) || 0));
-            const target = Math.max(0, Math.min(65535, Number(rows[slot].querySelector('.evo-target').value) || 0));
-            state.romView.setUint16(off + 0, method, true);
-            state.romView.setUint16(off + 2, param, true);
-            state.romView.setUint16(off + 4, target, true);
-            state.romView.setUint16(off + 6, 0, true);
-          } else {
-            state.romView.setUint32(off + 0, 0, true);
-            state.romView.setUint32(off + 4, 0, true);
-          }
-        }
-        const entry = state.entries.find(e => e.index === idx);
-        if (entry) {
-          entry.evolutions = readSpeciesEvolutions(idx);
-        }
-      }
-    }
+                <select id="evoFilter" aria-label="Filter by Evolution" class="rounded-xl bg-black/45 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+                  <option value="all" class="bg-slate-900">All Stages</option>
+                  <option value="can_evolve" class="bg-slate-900">Can Evolve</option>
+                  <option value="final" class="bg-slate-900">Final / No Evo</option>
+                </select>
 
-    function renderEditableMoves(moves) {
-      els.movesContainer.innerHTML = moves.map((m, i) => `
-        <div class="move-edit-row rounded-xl bg-black/40 border border-white/15 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-1.5">
-            <span class="opacity-65">Lv</span>
-            <input type="number" min="0" max="511" value="${m.level}" class="move-lv mono w-14 rounded bg-black/60 border border-white/20 px-1.5 py-0.5 text-white font-bold" />
-          </div>
-          <div class="flex items-center gap-1.5 flex-1 justify-end">
-            <span class="opacity-65 truncate max-w-[110px]">${getMoveName(m.moveId)}</span>
-            <input type="number" min="1" max="511" value="${m.moveId}" class="move-id mono w-16 rounded bg-black/60 border border-white/20 px-1.5 py-0.5 text-sky-300 font-bold" />
-            <button type="button" data-remove-move="${i}" class="rounded bg-rose-500/25 hover:bg-rose-500/45 text-rose-200 px-2 py-0.5 font-bold cursor-pointer">✕</button>
+                <select id="evoMethodFilter" aria-label="Filter by Evolution Method" class="rounded-xl bg-black/45 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+                  <option value="all" class="bg-slate-900">Evo Method: Any</option>
+                </select>
+
+                <select id="abilityFilter" aria-label="Filter by Ability" class="rounded-xl bg-black/45 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+                  <option value="all" class="bg-slate-900">Ability: Any</option>
+                </select>
+
+                <select id="eggGroupFilter" aria-label="Filter by Egg Group" class="sm:col-span-2 rounded-xl bg-black/45 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+                  <option value="all" class="bg-slate-900">Egg Group: Any</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-1.5 rounded-xl bg-black/45 border border-white/15 px-2.5 py-1.5 text-xs">
+                <span class="text-[10px] uppercase font-bold opacity-65 shrink-0">BST Range</span>
+                <input id="bstMinInput" type="number" min="0" max="999" placeholder="Min" aria-label="Minimum BST" class="w-full mono text-xs font-bold bg-black/50 border border-white/15 rounded-lg px-1.5 py-0.5 text-white placeholder-slate-400 outline-none" />
+                <span class="opacity-50">–</span>
+                <input id="bstMaxInput" type="number" min="0" max="999" placeholder="Max" aria-label="Maximum BST" class="w-full mono text-xs font-bold bg-black/50 border border-white/15 rounded-lg px-1.5 py-0.5 text-white placeholder-slate-400 outline-none" />
+              </div>
+
+              <input
+                id="moveFilterInput"
+                type="text"
+                placeholder="Learns move (name or ID)..."
+                aria-label="Filter by Learnable Move"
+                class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-sky-400 text-xs px-3 py-2 text-white placeholder-slate-400 outline-none transition"
+              />
+            </div>
           </div>
         </div>
-      `).join('');
-    }
 
-    function closeSpeciesModal() {
-      els.speciesModal.classList.add('hidden');
-      els.speciesModal.classList.remove('flex');
-      state.selectedIndex = null;
-    }
-
-    function setModalPage(page) {
-      state.modalPage = page;
-      const pages = {
-        stats: els.pageStats,
-        details: els.pageDetails,
-        dex: els.pageDex,
-        moves: els.pageMoves
-      };
-      const tabs = {
-        stats: els.tabStatsBtn,
-        details: els.tabDetailsBtn,
-        dex: els.tabDexBtn,
-        moves: els.tabMovesBtn
-      };
-
-      for (const [key, el] of Object.entries(pages)) {
-        el.classList.toggle('hidden', key !== page);
-      }
-      for (const [key, btn] of Object.entries(tabs)) {
-        btn.className = key === page
-          ? 'py-1.5 rounded-xl text-[11px] font-bold bg-white text-slate-900 shadow cursor-pointer'
-          : 'py-1.5 rounded-xl text-[11px] font-bold text-white/75 hover:text-white cursor-pointer';
-      }
-
-      if (page === 'dex' && state.selectedIndex != null) {
-        drawAllSpeciesSprites(state.selectedIndex);
-      }
-    }
-
-    function rgbToBgr15(r, g, b) {
-      const r5 = Math.round((r * 31) / 255) & 0x1F;
-      const g5 = Math.round((g * 31) / 255) & 0x1F;
-      const b5 = Math.round((b * 31) / 255) & 0x1F;
-      return r5 | (g5 << 5) | (b5 << 10);
-    }
-
-    function sampleDemoPixel(x, y, seed) {
-      const dx = x - 31.5;
-      const dy = y - 33;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const earLeft = Math.hypot(x - (20 - (seed % 4)), y - (14 + (seed % 3))) < 7.5;
-      const earRight = Math.hypot(x - (43 + (seed % 4)), y - (14 + (seed % 3))) < 7.5;
-      if (!(dist < 19.5 || earLeft || earRight)) return 0;
-      if (dist > 17.3 && !earLeft && !earRight) return 1;
-      if ((Math.abs(x - 25) <= 1 && Math.abs(y - 30) <= 2) || (Math.abs(x - 38) <= 1 && Math.abs(y - 30) <= 2)) {
-        return y === 29 ? 4 : 1;
-      }
-      if (Math.hypot(dx, dy - 6) < 9.5) return 3;
-      return 2;
-    }
-
-    // Converts a loaded <img> element into 4bpp 64x64 GBA tiles (2048 bytes) and a 16-color BGR15 palette (32 bytes)
-    function imageToGbaTilesAndPalette(img, fixedPalette = null) {
-      const offCanvas = document.createElement('canvas');
-      offCanvas.width = 64;
-      offCanvas.height = 64;
-      const octx = offCanvas.getContext('2d');
-      octx.imageSmoothingEnabled = false;
-      octx.clearRect(0, 0, 64, 64);
-
-      const scale = Math.min(64 / (img.width || 64), 64 / (img.height || 64));
-      const dw = Math.max(1, Math.round((img.width || 64) * scale));
-      const dh = Math.max(1, Math.round((img.height || 64) * scale));
-      const dx = Math.floor((64 - dw) / 2);
-      const dy = Math.floor((64 - dh) / 2);
-      octx.drawImage(img, dx, dy, dw, dh);
-
-      const imgData = octx.getImageData(0, 0, 64, 64).data;
-      const palette = fixedPalette ? fixedPalette.map(c => [...c]) : [[0, 0, 0]];
-      const colorMap = new Map();
-      const pixelIndices = new Uint8Array(64 * 64);
-
-      function quantizeColor(r, g, b) {
-        const r5 = Math.round((r * 31) / 255);
-        const g5 = Math.round((g * 31) / 255);
-        const b5 = Math.round((b * 31) / 255);
-        return [Math.round((r5 * 255) / 31), Math.round((g5 * 255) / 31), Math.round((b5 * 255) / 31)];
-      }
-
-      for (let p = 0; p < 64 * 64; p++) {
-        const r = imgData[p * 4];
-        const g = imgData[p * 4 + 1];
-        const b = imgData[p * 4 + 2];
-        const a = imgData[p * 4 + 3];
-
-        if (a < 128) {
-          pixelIndices[p] = 0;
-          continue;
-        }
-
-        const [qr, qg, qb] = quantizeColor(r, g, b);
-        const key = (qr << 16) | (qg << 8) | qb;
-        if (!fixedPalette && colorMap.has(key)) {
-          pixelIndices[p] = colorMap.get(key);
-        } else if (!fixedPalette && palette.length < 16) {
-          const idx = palette.length;
-          palette.push([qr, qg, qb]);
-          colorMap.set(key, idx);
-          pixelIndices[p] = idx;
-        } else {
-          let bestIdx = 1;
-          let bestDist = Infinity;
-          for (let c = 1; c < palette.length; c++) {
-            const dr = qr - palette[c][0];
-            const dg = qg - palette[c][1];
-            const db = qb - palette[c][2];
-            const d = dr * dr + dg * dg + db * db;
-            if (d < bestDist) {
-              bestDist = d;
-              bestIdx = c;
-            }
-          }
-          pixelIndices[p] = bestIdx;
-        }
-      }
-
-      const rawTiles = new Uint8Array(2048);
-      for (let ty = 0; ty < 8; ty++) {
-        for (let tx = 0; tx < 8; tx++) {
-          const tileOff = (ty * 8 + tx) * 32;
-          for (let row = 0; row < 8; row++) {
-            for (let col = 0; col < 4; col++) {
-              const x0 = tx * 8 + col * 2;
-              const x1 = x0 + 1;
-              const y = ty * 8 + row;
-              const c0 = pixelIndices[y * 64 + x0] & 0x0F;
-              const c1 = pixelIndices[y * 64 + x1] & 0x0F;
-              rawTiles[tileOff + row * 4 + col] = c0 | (c1 << 4);
-            }
-          }
-        }
-      }
-
-      const rawPal = new Uint8Array(32);
-      const palView = new DataView(rawPal.buffer);
-      for (let c = 0; c < 16; c++) {
-        const [r, g, b] = palette[c] || [0, 0, 0];
-        palView.setUint16(c * 2, rgbToBgr15(r, g, b), true);
-      }
-
-      return { rawTiles, rawPal, palette };
-    }
-
-    function loadCrossOriginImage(url) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error(`Failed to load ${url}`));
-        img.src = url;
-      });
-    }
-
-    // Injects real PokemonDB game sprites into the demo ROM's sprite & palette tables
-    async function hydrateDemoRomWithPokemonDbSprites(demoSpecies) {
-      if (!state.romBytes || !state.romView) return;
-      const frontSprOff = readPointerAt(0x000128);
-      const backSprOff = readPointerAt(0x00012C);
-      const normalPalOff = readPointerAt(0x000130);
-      const shinyPalOff = readPointerAt(0x000134);
-      if (!frontSprOff || !backSprOff || !normalPalOff || !shinyPalOff) return;
-
-      state.demoSpriteUrlsByIndex = {};
-      let loadedCount = 0;
-      for (const sp of demoSpecies) {
-        const slug = sp.name.toLowerCase();
-        const idx = sp.id;
-        const urls = {
-          frontNorm: `https://img.pokemondb.net/sprites/emerald/normal/${slug}.png`,
-          frontShiny: `https://img.pokemondb.net/sprites/emerald/shiny/${slug}.png`,
-          backNorm: `https://img.pokemondb.net/sprites/emerald/back-normal/${slug}.png`,
-          backShiny: `https://img.pokemondb.net/sprites/emerald/back-shiny/${slug}.png`
-        };
-        state.demoSpriteUrlsByIndex[idx] = urls;
-
-        try {
-          const [fnImg, fsImg, bnImg, bsImg] = await Promise.allSettled([
-            loadCrossOriginImage(urls.frontNorm),
-            loadCrossOriginImage(urls.frontShiny),
-            loadCrossOriginImage(urls.backNorm),
-            loadCrossOriginImage(urls.backShiny)
-          ]);
-
-          let frontNormImg = fnImg.status === 'fulfilled' ? fnImg.value : null;
-          if (!frontNormImg) {
-            frontNormImg = await loadCrossOriginImage(`https://img.pokemondb.net/sprites/ruby-sapphire/normal/${slug}.png`);
-          }
-
-          const fnData = imageToGbaTilesAndPalette(frontNormImg);
-          const fnAddr = findFreeSpaceInRom(2048, 4);
-          const fnPalAddr = findFreeSpaceInRom(32, 4);
-          if (fnAddr != null && fnPalAddr != null) {
-            state.romBytes.set(fnData.rawTiles, fnAddr);
-            state.romView.setUint32(frontSprOff + idx * 8, 0x08000000 + fnAddr, true);
-            state.romBytes.set(fnData.rawPal, fnPalAddr);
-            state.romView.setUint32(normalPalOff + idx * 8, 0x08000000 + fnPalAddr, true);
-          }
-
-          if (fsImg.status === 'fulfilled') {
-            const fsData = imageToGbaTilesAndPalette(fsImg.value);
-            const fsPalAddr = findFreeSpaceInRom(32, 4);
-            if (fsPalAddr != null) {
-              state.romBytes.set(fsData.rawPal, fsPalAddr);
-              state.romView.setUint32(shinyPalOff + idx * 8, 0x08000000 + fsPalAddr, true);
-            }
-          }
-
-          if (bnImg.status === 'fulfilled') {
-            const bnData = imageToGbaTilesAndPalette(bnImg.value, fnData.palette);
-            const bnAddr = findFreeSpaceInRom(2048, 4);
-            if (bnAddr != null) {
-              state.romBytes.set(bnData.rawTiles, bnAddr);
-              state.romView.setUint32(backSprOff + idx * 8, 0x08000000 + bnAddr, true);
-            }
-          }
-
-          void bsImg;
-          loadedCount++;
-        } catch {
-          // Keep procedural fallback sprite for this species if offline or blocked
-        }
-      }
-
-      if (loadedCount > 0) {
-        els.statusText.textContent = `Loaded ${state.romName} • ${loadedCount}/${demoSpecies.length} PokemonDB sprites active`;
-        if (state.selectedIndex != null) {
-          drawAllSpeciesSprites(state.selectedIndex);
-        }
-      }
-    }
-
-    function createDemoGen3Rom() {
-      const romSize = 0x100000;
-      const buf = new Uint8Array(romSize);
-      const view = new DataView(buf.buffer);
-
-      const namesOff = 0x010000;
-      const statsOff = 0x014000;
-      const frontSprOff = 0x018000;
-      const backSprOff = 0x01A000;
-      const normalPalOff = 0x01C000;
-      const shinyPalOff = 0x020000;
-      const abilitiesOff = 0x024000;
-      const moveNamesOff = 0x026000;
-      const moveTableOff = 0x028000;
-      const dexEntriesOff = 0x02A000;
-      const learnsetsPtrTableOff = 0x02E000;
-      const evosOff = 0x042F6C;
-      const dexNumsOff = 0x04323C;
-      let blobCursor = 0x050000;
-
-      view.setUint32(0x000144, 0x08000000 + namesOff, true);
-      view.setUint32(0x0001BC, 0x08000000 + statsOff, true);
-      view.setUint32(0x000128, 0x08000000 + frontSprOff, true);
-      view.setUint32(0x00012C, 0x08000000 + backSprOff, true);
-      view.setUint32(0x000130, 0x08000000 + normalPalOff, true);
-      view.setUint32(0x000134, 0x08000000 + shinyPalOff, true);
-      view.setUint32(0x0001C0, 0x08000000 + abilitiesOff, true);
-      view.setUint32(0x000148, 0x08000000 + moveNamesOff, true);
-      view.setUint32(0x0001CC, 0x08000000 + moveTableOff, true);
-      view.setUint32(0x088E34, 0x08000000 + dexEntriesOff, true);
-      view.setUint32(0x043DC8, 0x08000000 + learnsetsPtrTableOff, true);
-
-      ['NONE', 'OVERGROW', 'BLAZE', 'TORRENT', 'STATIC', 'INTIMIDATE', 'LEVITATE', 'PRESSURE'].forEach((ab, i) => {
-        buf.set(encodeGen3String(ab, 13), abilitiesOff + i * 13);
-      });
-
-      const itemsOff = 0x025000;
-      view.setUint32(0x0001C8, 0x08000000 + itemsOff, true);
-      ['NONE', 'POTION', 'SUPER POTION', 'THUNDERSTONE', 'FIRE STONE', 'WATER STONE', 'LEAF STONE', 'MOON STONE', 'SUN STONE', 'METAL COAT', 'DRAGON SCALE', 'KINGS ROCK', 'CHARIZARDITE'].forEach((it, i) => {
-        buf.set(encodeGen3String(it, 13), itemsOff + i * 44);
-      });
-
-      ['—', 'POUND', 'VINE WHIP', 'TACKLE', 'SCRATCH', 'EMBER', 'FLAMETHROWER', 'WATER GUN', 'HYDRO PUMP', 'THUNDERSHOCK', 'THUNDERBOLT', 'SHADOW BALL', 'DRAGON CLAW'].forEach((mv, i) => {
-        buf.set(encodeGen3String(mv, 13), moveNamesOff + i * 13);
-        const mOff = moveTableOff + i * 12;
-        view.setUint16(mOff + 0, 0, true);
-        view.setUint8(mOff + 2, i === 0 ? 0 : 40 + (i % 5) * 15);
-        view.setUint8(mOff + 3, i % 18);
-        view.setUint8(mOff + 4, 100);
-        view.setUint8(mOff + 5, 25);
-        view.setUint8(mOff + 6, 0);
-        view.setUint8(mOff + 7, 0);
-        view.setInt8(mOff + 8, 0);
-        view.setUint8(mOff + 9, 0);
-      });
-
-      const demoSpecies = [
-        { id: 1, name: 'BULBASAUR', t1: 0x0C, t2: 0x03, hp: 45, atk: 49, def: 49, spa: 65, spd: 65, spe: 45, catch: 45, exp: 64, cycles: 20, friend: 70, eg1: 1, eg2: 7, ab1: 1, ab2: 0, evo: [4, 16, 2], c1: [0x1C, 0x7A, 0x4C], c2: [0x6A, 0xD9, 0x7E], cat: 'SEED POKÉMON', h: 7, w: 69, desc: 'A strange seed was planted on its back at birth. The plant sprouts and grows with this Pokémon.', moves: [[1, 3], [7, 2]] },
-        { id: 2, name: 'IVYSAUR', t1: 0x0C, t2: 0x03, hp: 60, atk: 62, def: 63, spa: 80, spd: 80, spe: 60, catch: 45, exp: 141, cycles: 20, friend: 70, eg1: 1, eg2: 7, ab1: 1, ab2: 0, evo: [4, 32, 3], c1: [0x1A, 0x6E, 0x5A], c2: [0xE8, 0x5D, 0x8A], cat: 'SEED POKÉMON', h: 10, w: 130, desc: 'When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs.', moves: [[1, 3], [13, 2]] },
-        { id: 3, name: 'VENUSAUR', t1: 0x0C, t2: 0x03, hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80, catch: 45, exp: 208, cycles: 20, friend: 70, eg1: 1, eg2: 7, ab1: 1, ab2: 0, evo: null, c1: [0x16, 0x5E, 0x4E], c2: [0xE6, 0x48, 0x76], cat: 'SEED POKÉMON', h: 20, w: 1000, desc: 'The flower on its back catches the sun’s rays. The sunlight is then turned into energy.', moves: [[1, 2], [32, 12]] },
-        { id: 4, name: 'CHARMANDER', t1: 0x0A, t2: 0x0A, hp: 39, atk: 52, def: 43, spa: 60, spd: 50, spe: 65, catch: 45, exp: 65, cycles: 20, friend: 70, eg1: 1, eg2: 14, ab1: 2, ab2: 0, evo: [4, 16, 5], c1: [0xEE, 0x74, 0x28], c2: [0xF7, 0xB8, 0x38], cat: 'LIZARD POKÉMON', h: 6, w: 85, desc: 'From the time it is born, a flame burns at the tip of its tail. Its life would end if the flame were to go out.', moves: [[1, 4], [7, 5]] },
-        { id: 5, name: 'CHARMELEON', t1: 0x0A, t2: 0x0A, hp: 58, atk: 64, def: 58, spa: 80, spd: 65, spe: 80, catch: 45, exp: 142, cycles: 20, friend: 70, eg1: 1, eg2: 14, ab1: 2, ab2: 0, evo: [4, 36, 6], c1: [0xD9, 0x38, 0x29], c2: [0xF5, 0x9E, 0x3D], cat: 'FLAME POKÉMON', h: 11, w: 190, desc: 'It lashes its tail to fells its foe, then claws them with sharp claws.', moves: [[1, 5], [16, 6]] },
-        { id: 6, name: 'CHARIZARD', t1: 0x0A, t2: 0x02, hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100, catch: 45, exp: 209, cycles: 20, friend: 70, eg1: 1, eg2: 14, ab1: 2, ab2: 0, evo: null, c1: [0xEA, 0x62, 0x24], c2: [0x2A, 0x8C, 0x9E], cat: 'FLAME POKÉMON', h: 17, w: 905, desc: 'It spits fire that is hot enough to melt boulders. It may cause forest fires by blowing flames.', moves: [[1, 6], [36, 12]] },
-        { id: 7, name: 'SQUIRTLE', t1: 0x0B, t2: 0x0B, hp: 44, atk: 48, def: 65, spa: 50, spd: 64, spe: 43, catch: 45, exp: 66, cycles: 20, friend: 70, eg1: 1, eg2: 2, ab1: 3, ab2: 0, evo: [4, 16, 8], c1: [0x4B, 0x9C, 0xE2], c2: [0xB8, 0x7A, 0x44], cat: 'TINYTURTLE POKÉMON', h: 5, w: 90, desc: 'When it retracts its long neck into its shell, it squirts out water with vigorous force.', moves: [[1, 3], [7, 7]] },
-        { id: 8, name: 'WARTORTLE', t1: 0x0B, t2: 0x0B, hp: 59, atk: 63, def: 80, spa: 65, spd: 80, spe: 58, catch: 45, exp: 143, cycles: 20, friend: 70, eg1: 1, eg2: 2, ab1: 3, ab2: 0, evo: [4, 36, 9], c1: [0x3B, 0x7A, 0xD9], c2: [0xD8, 0xD2, 0xC5], cat: 'TURTLE POKÉMON', h: 10, w: 225, desc: 'It is recognized as a symbol of longevity. If its shell has algae on it, that Wartortle is very old.', moves: [[1, 7], [16, 8]] },
-        { id: 9, name: 'BLASTOISE', t1: 0x0B, t2: 0x0B, hp: 79, atk: 83, def: 100, spa: 85, spd: 105, spe: 78, catch: 45, exp: 210, cycles: 20, friend: 70, eg1: 1, eg2: 2, ab1: 3, ab2: 0, evo: null, c1: [0x29, 0x5E, 0xB8], c2: [0x9C, 0x64, 0x34], cat: 'SHELLFISH POKÉMON', h: 16, w: 855, desc: 'It crushes its foe under its heavy body to cause fainting. In a pinch, it will withdraw inside its shell.', moves: [[1, 8], [42, 8]] },
-        { id: 10, name: 'PIKACHU', t1: 0x0D, t2: 0x0D, hp: 35, atk: 55, def: 30, spa: 50, spd: 40, spe: 90, catch: 190, exp: 82, cycles: 10, friend: 70, eg1: 5, eg2: 6, ab1: 4, ab2: 0, evo: [7, 83, 11], c1: [0xF7, 0xD0, 0x2C], c2: [0xE6, 0x39, 0x29], cat: 'MOUSE POKÉMON', h: 4, w: 60, desc: 'It has small electric sacs on both its cheeks. If threatened, it looses electric charges from the sacs.', moves: [[1, 9], [18, 10]] },
-        { id: 11, name: 'RAICHU', t1: 0x0D, t2: 0x0D, hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 100, catch: 75, exp: 122, cycles: 10, friend: 70, eg1: 5, eg2: 6, ab1: 4, ab2: 0, evo: null, c1: [0xE8, 0x8A, 0x24], c2: [0x5B, 0x3A, 0x24], cat: 'MOUSE POKÉMON', h: 8, w: 300, desc: 'Its long tail serves as a ground to protect itself from its own high-voltage power.', moves: [[1, 10]] },
-        { id: 12, name: 'GENGAR', t1: 0x07, t2: 0x03, hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110, catch: 45, exp: 190, cycles: 20, friend: 70, eg1: 11, eg2: 11, ab1: 6, ab2: 0, evo: null, c1: [0x6B, 0x46, 0x9C], c2: [0xD9, 0x2B, 0x4B], cat: 'SHADOW POKÉMON', h: 15, w: 405, desc: 'On a moonless night, it lurks in the shadows and mimics its prey’s movements.', moves: [[1, 1], [25, 11]] },
-        { id: 13, name: 'EEVEE', t1: 0x00, t2: 0x00, hp: 55, atk: 55, def: 50, spa: 45, spd: 65, spe: 55, catch: 45, exp: 92, cycles: 35, friend: 70, eg1: 5, eg2: 5, ab1: 5, ab2: 0, evo: [1, 0, 14], c1: [0xB8, 0x82, 0x4A], c2: [0xF5, 0xE6, 0xC8], cat: 'EVOLUTION POKÉMON', h: 3, w: 65, desc: 'An extremely rare Pokémon that may evolve in a number of different ways depending on environment.', moves: [[1, 3], [8, 1]] },
-        { id: 14, name: 'UMBREON', t1: 0x11, t2: 0x11, hp: 95, atk: 65, def: 110, spa: 60, spd: 130, spe: 65, catch: 45, exp: 197, cycles: 35, friend: 35, eg1: 5, eg2: 5, ab1: 5, ab2: 0, evo: null, c1: [0x22, 0x26, 0x33], c2: [0xF5, 0xC4, 0x24], cat: 'MOONLIGHT POKÉMON', h: 10, w: 270, desc: 'When exposed to the moon’s aura, the rings on its body glow faintly and it gains a mysterious power.', moves: [[1, 1], [26, 11]] },
-        { id: 15, name: 'RAYQUAZA', t1: 0x10, t2: 0x02, hp: 105, atk: 150, def: 90, spa: 150, spd: 90, spe: 95, catch: 3, exp: 220, cycles: 120, friend: 0, eg1: 15, eg2: 15, ab1: 7, ab2: 0, evo: null, c1: [0x1F, 0x8A, 0x5B], c2: [0xF2, 0xB8, 0x24], cat: 'SKY HIGH POKÉMON', h: 70, w: 2065, desc: 'It is said to have lived for hundreds of millions of years in the ozone layer without ever descending.', moves: [[1, 12], [75, 6]] }
-      ];
-
-      demoSpecies.forEach(sp => {
-        const idx = sp.id;
-        buf.set(encodeGen3String(sp.name, 11), namesOff + idx * 11);
-
-        const sb = statsOff + idx * 28;
-        buf[sb + 0x00] = sp.hp; buf[sb + 0x01] = sp.atk; buf[sb + 0x02] = sp.def;
-        buf[sb + 0x03] = sp.spe; buf[sb + 0x04] = sp.spa; buf[sb + 0x05] = sp.spd;
-        buf[sb + 0x06] = sp.t1; buf[sb + 0x07] = sp.t2; buf[sb + 0x08] = sp.catch;
-        buf[sb + 0x09] = sp.exp; buf[sb + 0x11] = sp.cycles; buf[sb + 0x12] = sp.friend;
-        buf[sb + 0x14] = sp.eg1; buf[sb + 0x15] = sp.eg2; buf[sb + 0x16] = sp.ab1; buf[sb + 0x17] = sp.ab2;
-
-        if (sp.evo) {
-          const eb = evosOff + idx * 40;
-          view.setUint16(eb + 0, sp.evo[0], true);
-          view.setUint16(eb + 2, sp.evo[1], true);
-          view.setUint16(eb + 4, sp.evo[2], true);
-        }
-
-        view.setUint16(dexNumsOff + Math.max(0, idx - 1) * 2, idx, true);
-
-        const db = dexEntriesOff + idx * 32;
-        buf.set(encodeGen3String(sp.cat, 12), db + 0x00);
-        view.setUint16(db + 0x0C, sp.h, true);
-        view.setUint16(db + 0x0E, sp.w, true);
-        const encDesc = encodeGen3String(sp.desc, 160);
-        buf.set(encDesc, blobCursor);
-        view.setUint32(db + 0x10, 0x08000000 + blobCursor, true);
-        blobCursor += encDesc.length + 4;
-
-        const lsBytes = new Uint8Array((sp.moves.length + 1) * 2);
-        const lv = new DataView(lsBytes.buffer);
-        sp.moves.forEach(([mLv, mId], mIdx) => {
-          lv.setUint16(mIdx * 2, ((mLv & 0x7F) << 9) | (mId & 0x01FF), true);
-        });
-        lv.setUint16(sp.moves.length * 2, 0xFFFF, true);
-        buf.set(lsBytes, blobCursor);
-        view.setUint32(learnsetsPtrTableOff + idx * 4, 0x08000000 + blobCursor, true);
-        blobCursor += lsBytes.length + 4;
-
-        const frontTiles = new Uint8Array(2048);
-        const backTiles = new Uint8Array(2048);
-        for (let ty = 0; ty < 8; ty++) {
-          for (let tx = 0; tx < 8; tx++) {
-            const tOff = (ty * 8 + tx) * 32;
-            for (let r = 0; r < 8; r++) {
-              for (let c = 0; c < 4; c++) {
-                const x0 = tx * 8 + c * 2;
-                const x1 = x0 + 1;
-                const y = ty * 8 + r;
-                const f0 = sampleDemoPixel(x0, y, idx);
-                const f1 = sampleDemoPixel(x1, y, idx);
-                frontTiles[tOff + r * 4 + c] = (f0 & 0x0F) | ((f1 & 0x0F) << 4);
-                const b0 = sampleDemoPixel(63 - x0, y + 2, idx + 3);
-                const b1 = sampleDemoPixel(63 - x1, y + 2, idx + 3);
-                backTiles[tOff + r * 4 + c] = (b0 & 0x0F) | ((b1 & 0x0F) << 4);
-              }
-            }
-          }
-        }
-        buf.set(frontTiles, blobCursor);
-        view.setUint32(frontSprOff + idx * 8, 0x08000000 + blobCursor, true);
-        blobCursor += 2048;
-
-        buf.set(backTiles, blobCursor);
-        view.setUint32(backSprOff + idx * 8, 0x08000000 + blobCursor, true);
-        blobCursor += 2048;
-
-        const normAddr = blobCursor;
-        [
-          rgbToBgr15(0, 0, 0),
-          rgbToBgr15(18, 22, 32),
-          rgbToBgr15(...sp.c1),
-          rgbToBgr15(...sp.c2),
-          rgbToBgr15(250, 250, 255)
-        ].forEach((col, ci) => view.setUint16(normAddr + ci * 2, col, true));
-        view.setUint32(normalPalOff + idx * 8, 0x08000000 + normAddr, true);
-        blobCursor += 32;
-
-        const shinyAddr = blobCursor;
-        [
-          rgbToBgr15(0, 0, 0),
-          rgbToBgr15(28, 18, 36),
-          rgbToBgr15(sp.c2[0], sp.c1[2], sp.c1[0]),
-          rgbToBgr15(255, 224, 102),
-          rgbToBgr15(255, 255, 255)
-        ].forEach((col, ci) => view.setUint16(shinyAddr + ci * 2, col, true));
-        view.setUint32(shinyPalOff + idx * 8, 0x08000000 + shinyAddr, true);
-        blobCursor += 32;
-      });
-
-      els.countSlider.value = String(demoSpecies.length);
-      state.demoSpriteUrlsByIndex = {};
-      demoSpecies.forEach(sp => {
-        const slug = sp.name.toLowerCase();
-        state.demoSpriteUrlsByIndex[sp.id] = {
-          frontNorm: `https://img.pokemondb.net/sprites/emerald/normal/${slug}.png`,
-          frontShiny: `https://img.pokemondb.net/sprites/emerald/shiny/${slug}.png`,
-          backNorm: `https://img.pokemondb.net/sprites/emerald/back-normal/${slug}.png`,
-          backShiny: `https://img.pokemondb.net/sprites/emerald/back-shiny/${slug}.png`
-        };
-      });
-      setTimeout(() => hydrateDemoRomWithPokemonDbSprites(demoSpecies), 0);
-      return buf.buffer;
-    }
-
-    function handleFileSelection(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        if (ev.target?.result) {
-          loadRomBuffer(ev.target.result, file.name);
-        }
-      };
-      reader.onerror = () => {
-        els.statusText.textContent = 'Failed to read selected ROM file.';
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function bindEvents() {
-      els.themeSelect.addEventListener('change', (e) => {
-        document.body.setAttribute('data-theme', e.target.value);
-      });
-
-      els.openMoveInfoBtn.addEventListener('click', () => openMoveInfoModal(Number(els.moveInfoIdInput.value) || 1));
-      els.closeMoveInfoBtn.addEventListener('click', closeMoveInfoModal);
-      els.moveInfoModal.addEventListener('click', (e) => {
-        if (e.target === els.moveInfoModal) closeMoveInfoModal();
-      });
-      els.moveInfoIdInput.addEventListener('input', () => loadMoveIntoInspector(els.moveInfoIdInput.value));
-      els.moveInfoNameInput.addEventListener('input', updateMoveSummaryText);
-      [
-        els.miEffect, els.miPower, els.miType, els.miAccuracy,
-        els.miPp, els.miEffAcc, els.miTarget, els.miPriority, els.miParams
-      ].forEach(inp => inp.addEventListener('input', updateMoveSummaryText));
-
-      els.saveMoveInfoBtn.addEventListener('click', () => {
-        const id = Math.max(0, Math.min(511, Number(els.moveInfoIdInput.value) || 0));
-        const ok = writeMoveEntry(id, {
-          effect: els.miEffect.value,
-          power: els.miPower.value,
-          type: els.miType.value,
-          accuracy: els.miAccuracy.value,
-          pp: els.miPp.value,
-          effectAccuracy: els.miEffAcc.value,
-          targetInfo: els.miTarget.value,
-          priority: els.miPriority.value,
-          attackParams: els.miParams.value
-        });
-        if (ok) {
-          const customName = els.moveInfoNameInput.value.trim().toUpperCase();
-          if (customName && state.moveNamesOffset != null) {
-            state.romBytes.set(encodeGen3String(customName, 13), state.moveNamesOffset + id * 13);
-          }
-          markRomModified(`Saved move #${id} (${customName || getMoveName(id)})`);
-          els.moveSaveFeedback.textContent = '✓ Saved to ROM buffer!';
-        } else {
-          els.moveSaveFeedback.textContent = 'Check pointer at 0x0001CC.';
-        }
-      });
-
-      els.openHubBtn.addEventListener('click', openHubModal);
-      els.closeHubBtn.addEventListener('click', closeHubModal);
-      els.hubModal.addEventListener('click', (e) => {
-        if (e.target === els.hubModal) closeHubModal();
-      });
-      els.hubSearchInput.addEventListener('input', renderHubList);
-      els.downloadMonBtn.addEventListener('click', downloadCurrentPokemonJson);
-      els.publishMonBtn.addEventListener('click', publishCurrentPokemonToHub);
-
-      els.uploadHubJsonInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(String(ev.target?.result || '{}'));
-            if (parsed && parsed.name) {
-              parsed.id = `up_${Date.now()}`;
-              state.hubPackages.unshift(parsed);
-              renderHubList();
-              els.statusText.textContent = `Uploaded ${parsed.name} to Info Hub`;
-            }
-          } catch {
-            els.statusText.textContent = 'Invalid Pokémon JSON file.';
-          }
-        };
-        r.readAsText(file);
-        e.target.value = '';
-      });
-
-      els.hubListContainer.addEventListener('click', (e) => {
-        const impBtn = e.target.closest('[data-hub-import]');
-        if (impBtn) {
-          const pkg = state.hubPackages[Number(impBtn.dataset.hubImport)];
-          const slot = Number(els.hubTargetSlotSelect.value) || 1;
-          if (pkg) importPackageIntoSlot(pkg, slot);
-          return;
-        }
-        const dlBtn = e.target.closest('[data-hub-download]');
-        if (dlBtn) {
-          const pkg = state.hubPackages[Number(dlBtn.dataset.hubDownload)];
-          if (pkg) {
-            const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${(pkg.name || 'pokemon').toLowerCase()}_info.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-          }
-        }
-      });
-
-      els.romFileInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        handleFileSelection(file);
-        e.target.value = '';
-      });
-
-      els.demoBtn.addEventListener('click', () => {
-        loadRomBuffer(createDemoGen3Rom(), 'Demo Gen 3 Cart');
-      });
-
-      els.editModeBtn.addEventListener('click', () => toggleEditMode());
-      els.exportRomBtn.addEventListener('click', exportModifiedRom);
-      els.applySpeciesEditsBtn.addEventListener('click', applySpeciesEdits);
-
-      els.spriteFileInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (file && state.selectedIndex != null) {
-          importSpriteSheetOrPng(file, state.selectedIndex);
-        }
-        e.target.value = '';
-      });
-
-      els.addEvoBtn.addEventListener('click', () => {
-        const entry = state.entries.find(e => e.index === state.selectedIndex);
-        if (!entry) return;
-        const currentRows = [...els.evolutionsContainer.querySelectorAll('.evo-edit-row')].map(row => {
-          const method = Number(row.querySelector('.evo-method').value) || 4;
-          const isItemMethod = ITEM_EVO_METHODS.has(method);
-          const paramVal = isItemMethod
-            ? row.querySelector('.evo-item-select')?.value
-            : row.querySelector('.evo-param')?.value;
-          return {
-            method,
-            param: Number(paramVal) || 16,
-            targetSpecies: Number(row.querySelector('.evo-target').value) || Math.min(state.entries.length, entry.index + 1)
-          };
-        });
-        if (currentRows.length >= 5) return;
-        currentRows.push({
-          method: 4,
-          param: 16,
-          targetSpecies: Math.min(state.entries.length, entry.index + 1)
-        });
-        els.evoCountBadge.textContent = `${currentRows.length} ${currentRows.length === 1 ? 'path' : 'paths'}`;
-        els.addEvoBtn.classList.toggle('hidden', currentRows.length >= 5);
-        renderEditableEvolutions(currentRows);
-      });
-
-      els.addMoveBtn.addEventListener('click', () => {
-        const currentRows = [...els.movesContainer.querySelectorAll('.move-edit-row')].map(row => ({
-          level: Number(row.querySelector('.move-lv').value) || 1,
-          moveId: Number(row.querySelector('.move-id').value) || 1
-        }));
-        currentRows.push({ level: 1, moveId: 1 });
-        els.movesCountBadge.textContent = `${currentRows.length} ${currentRows.length === 1 ? 'move' : 'moves'}`;
-        renderEditableMoves(currentRows);
-      });
-
-      els.movesContainer.addEventListener('click', (e) => {
-        const rem = e.target.closest('[data-remove-move]');
-        if (!rem || !state.editMode) return;
-        const rIdx = Number(rem.dataset.removeMove);
-        const currentRows = [...els.movesContainer.querySelectorAll('.move-edit-row')]
-          .filter((_, i) => i !== rIdx)
-          .map(row => ({
-            level: Number(row.querySelector('.move-lv').value) || 1,
-            moveId: Number(row.querySelector('.move-id').value) || 1
-          }));
-        els.movesCountBadge.textContent = `${currentRows.length} ${currentRows.length === 1 ? 'move' : 'moves'}`;
-        renderEditableMoves(currentRows);
-      });
-
-      els.dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        els.dropZone.classList.add('ring-4', 'ring-sky-400/60');
-      });
-
-      els.dropZone.addEventListener('dragleave', () => {
-        els.dropZone.classList.remove('ring-4', 'ring-sky-400/60');
-      });
-
-      els.dropZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        els.dropZone.classList.remove('ring-4', 'ring-sky-400/60');
-        handleFileSelection(e.dataTransfer?.files?.[0]);
-      });
-
-      els.searchInput.addEventListener('input', renderPokemonList);
-      els.clearSearchBtn.addEventListener('click', () => {
-        els.searchInput.value = '';
-        renderPokemonList();
-        els.searchInput.focus();
-      });
-
-      els.countSlider.addEventListener('input', renderPokemonList);
-
-      const closeFiltersDropdown = () => {
-        if (!els.filtersDropdownMenu || !els.toggleFiltersBtn) return;
-        els.filtersDropdownMenu.classList.add('hidden');
-        els.toggleFiltersBtn.setAttribute('aria-expanded', 'false');
-      };
-
-      if (els.toggleFiltersBtn && els.filtersDropdownMenu) {
-        els.toggleFiltersBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isHidden = els.filtersDropdownMenu.classList.contains('hidden');
-          els.filtersDropdownMenu.classList.toggle('hidden', !isHidden);
-          els.toggleFiltersBtn.setAttribute('aria-expanded', String(isHidden));
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!els.filtersDropdownMenu.classList.contains('hidden') &&
-              !els.filtersDropdownMenu.contains(e.target) &&
-              !els.toggleFiltersBtn.contains(e.target)) {
-            closeFiltersDropdown();
-          }
-        });
-      }
-
-      els.typeFilter.addEventListener('change', renderPokemonList);
-      els.evoFilter.addEventListener('change', renderPokemonList);
-      els.evoMethodFilter.addEventListener('change', renderPokemonList);
-      els.abilityFilter.addEventListener('change', renderPokemonList);
-      els.eggGroupFilter.addEventListener('change', renderPokemonList);
-      els.bstMinInput.addEventListener('input', renderPokemonList);
-      els.bstMaxInput.addEventListener('input', renderPokemonList);
-      els.moveFilterInput.addEventListener('input', renderPokemonList);
-      els.resetFiltersBtn.addEventListener('click', () => {
-        els.searchInput.value = '';
-        els.typeFilter.value = 'all';
-        els.evoFilter.value = 'all';
-        els.evoMethodFilter.value = 'all';
-        els.abilityFilter.value = 'all';
-        els.eggGroupFilter.value = 'all';
-        els.bstMinInput.value = '';
-        els.bstMaxInput.value = '';
-        els.moveFilterInput.value = '';
-        els.sortSelect.value = 'index_asc';
-        renderPokemonList();
-      });
-      els.sortSelect.addEventListener('change', renderPokemonList);
-
-      els.pokemonList.addEventListener('click', (e) => {
-        const row = e.target.closest('.dex-row');
-        if (!row) return;
-        const idx = Number(row.dataset.index);
-        if (idx) openSpeciesModal(idx);
-      });
-
-      els.closeModalBtn.addEventListener('click', closeSpeciesModal);
-      els.speciesModal.addEventListener('click', (e) => {
-        if (e.target === els.speciesModal) closeSpeciesModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (!els.moveInfoModal.classList.contains('hidden')) closeMoveInfoModal();
-          else if (!els.hubModal.classList.contains('hidden')) closeHubModal();
-          else if (!els.speciesModal.classList.contains('hidden')) closeSpeciesModal();
-          else if (els.filtersDropdownMenu && !els.filtersDropdownMenu.classList.contains('hidden')) closeFiltersDropdown();
-        }
-      });
-
-      els.tabStatsBtn.addEventListener('click', () => setModalPage('stats'));
-      els.tabDetailsBtn.addEventListener('click', () => setModalPage('details'));
-      els.tabDexBtn.addEventListener('click', () => setModalPage('dex'));
-      els.tabMovesBtn.addEventListener('click', () => setModalPage('moves'));
-
-      els.evolutionsContainer.addEventListener('click', (e) => {
-        const removeBtn = e.target.closest('[data-remove-evo]');
-        if (removeBtn && state.editMode) {
-          const removeIdx = Number(removeBtn.dataset.removeEvo);
-          const currentRows = [...els.evolutionsContainer.querySelectorAll('.evo-edit-row')]
-            .filter((_, idx) => idx !== removeIdx)
-            .map(row => {
-              const method = Number(row.querySelector('.evo-method').value) || 4;
-              const isItemMethod = ITEM_EVO_METHODS.has(method);
-              const paramVal = isItemMethod
-                ? row.querySelector('.evo-item-select')?.value
-                : row.querySelector('.evo-param')?.value;
-              return {
-                method,
-                param: Number(paramVal) || 0,
-                targetSpecies: Number(row.querySelector('.evo-target').value) || 1
-              };
-            });
-          els.evoCountBadge.textContent = `${currentRows.length} ${currentRows.length === 1 ? 'path' : 'paths'}`;
-          els.addEvoBtn.classList.toggle('hidden', currentRows.length >= 5);
-          renderEditableEvolutions(currentRows);
-          return;
-        }
-        if (state.editMode) return;
-        const btn = e.target.closest('[data-evo-target]');
-        if (!btn) return;
-        const targetIdx = Number(btn.dataset.evoTarget);
-        if (targetIdx) openSpeciesModal(targetIdx);
-      });
-    }
-
-    window.addEventListener('error', (ev) => {
-      if (els.statusText) {
-        els.statusText.textContent = `Error: ${ev.message || 'Unknown script error'}`;
-      }
-    });
-
-    window.addEventListener('unhandledrejection', (ev) => {
-      if (els.statusText) {
-        const reason = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason || 'Promise rejection');
-        els.statusText.textContent = `Error: ${reason}`;
-      }
-    });
-
-    bindEvents();
-    loadRomBuffer(createDemoGen3Rom(), 'Demo Gen 3 Cart');
-  </script>
-</body>
-</html>
+        <div class="flex items-center justify-between gap-2">
+          <select id="sortSelect" aria-label="Sort Species" class="flex-1 rounded-xl bg-black/35 border border-white/15 text-xs font-medium px-2.5 py-2 text-white outline-none cursor-pointer">
+            <option value="index_asc" class="bg-slate-900">Sort: # Asc</option>
+            <option value="index_desc" class="bg-slate-900">Sort: # Desc</option>
+            <option value="name_asc" class="bg-slate-900">Sort: Name A–Z</option>
+            <option value="bst_desc" class="bg-slate-900">Sort: Highest BST</option>
+            <option value="hp_desc" class="bg-slate-900">Sort: Highest HP</option>
+            <option value="atk_desc" class="bg-slate-900">Sort: Highest Atk</option>
+            <option value="spe_desc" class="bg-slate-900">Sort: Highest Spe</option>
+          </select>
+
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-black/25 border border-white/10 px-3 py-2 text-xs shrink-0">
+            <span class="opacity-70">Shown</span>
+            <span id="shownCount" class="mono font-bold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed-Height Scrollable Pokémon List Frame -->
+      <div id="pokemonList" class="dex-scroll mt-3 pr-1 space-y-1.5" role="listbox" aria-label="Pokémon Species List"></div>
+    </section>
+
+    <footer class="flex items-center justify-between text-[11px] text-white/80 pt-3 px-1">
+      <span id="statusText">Ready • Drop a Gen 3 .gba or .toml file anywhere on Hasbean Editor</span>
+      <span class="hidden sm:inline opacity-75">Click any species for full details</span>
+    </footer>
+  </main>
+
+  <!-- Compact ROM Presets, Config Presets & Pointer Overrides Modal -->
+  <div id="pointersModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="pointersTitle">
+    <div class="crt-screen w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-4 sm:p-5 shadow-2xl border border-white/20 space-y-3">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+        <h2 id="pointersTitle" class="text-base font-extrabold tracking-tight">⚙ Presets &amp; Pointers</h2>
+        <button id="closePointersBtn" type="button" aria-label="Close Pointers" class="rounded-xl bg-white/10 hover:bg-white/20 text-white w-8 h-8 flex items-center justify-center text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="space-y-1">
+          <label for="presetSelect" class="block text-[11px] font-bold uppercase tracking-wider opacity-75">ROM Version</label>
+          <select id="presetSelect" class="w-full rounded-xl bg-black/45 border border-white/15 text-xs font-bold px-3 py-2 text-white outline-none cursor-pointer">
+            <option value="auto" class="bg-slate-900">Auto-Detect (Header / FRLG+)</option>
+            <option value="frlg_plus" class="bg-slate-900">FRLG+ Expansion Patch</option>
+            <option value="bpre" class="bg-slate-900">FireRed (BPRE)</option>
+            <option value="bpee" class="bg-slate-900">Emerald (BPEE)</option>
+            <option value="axve" class="bg-s
